@@ -8,17 +8,17 @@
   "orientation": "portrait",
   "background_color": "#000000",
   "theme_color": "#000000",
-  "icons": [
+ "icons": [
     {
-      "src": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 192'%3E%3Crect width='192' height='192' rx='42' fill='%23004397'/%3E%3Ctext x='96' y='112' font-family='sans-serif' font-size='52' font-weight='800' fill='%23dbe6ff' text-anchor='middle'%3EDEAM%3C/text%3E%3C/svg%3E",
+      "src": "./icon-192.png",
       "sizes": "192x192",
-      "type": "image/svg+xml",
+      "type": "image/png",
       "purpose": "any maskable"
     },
     {
-      "src": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' rx='112' fill='%23004397'/%3E%3Ctext x='256' y='296' font-family='sans-serif' font-size='136' font-weight='800' fill='%23dbe6ff' text-anchor='middle'%3EDEAM%3C/text%3E%3C/svg%3E",
+      "src": "./icon-512.png",
       "sizes": "512x512",
-      "type": "image/svg+xml",
+      "type": "image/png",
       "purpose": "any maskable"
     }
   ]
