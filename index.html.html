@@ -1,0 +1,3245 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Deam Pulsar" />
+  <meta name="theme-color" content="#000000" />
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 128 128'%3E%3Crect width='128' height='128' rx='28' fill='%23004397'/%3E%3Ctext x='64' y='76' font-family='sans-serif' font-size='36' font-weight='800' fill='%23dbe6ff' text-anchor='middle'%3EDEAM%3C/text%3E%3C/svg%3E" />
+  <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'%3E%3Crect width='180' height='180' fill='%23004397'/%3E%3Ctext x='90' y='106' font-family='sans-serif' font-size='50' font-weight='800' fill='%23dbe6ff' text-anchor='middle'%3EDEAM%3C/text%3E%3C/svg%3E" />
+  <title>Deam Pulsar — Tasas BCV, Binance</title>
+  <style>
+    :root {
+      --bg: #000000;
+      --surface: #0c0e13;
+      --surface-container: #141820;
+      --surface-container-high: #1d2330;
+      --on-surface: #eef2fa;
+      --on-surface-variant: #b8becc;
+      --outline: #7c8291;
+      --outline-variant: #2a2f3c;
+      --primary: #aec6ff;
+      --on-primary: #002e6b;
+      --primary-container: #004397;
+      --on-primary-container: #dbe6ff;
+      --secondary-container: #384256;
+      --on-secondary-container: #dae2f5;
+      --tertiary: #5eead4;
+      --tertiary-container: #115e59;
+      --on-tertiary-container: #ccfbf1;
+      --binance: #fbbf24;
+      --binance-container: #452704;
+      --on-binance-container: #fde68a;
+      --custom: #c4b5fd;
+      --custom-container: #3b2667;
+      --on-custom-container: #ede9fe;
+      --error: #ffb4ab;
+      --error-container: #93000a;
+      --on-error-container: #ffdad6;
+      --shadow: 0 4px 16px rgba(0, 0, 0, 0.45);
+      --radius-xl: 24px;
+      --radius-lg: 18px;
+      --radius-md: 14px;
+      --radius-pill: 999px;
+      --brand-grad: linear-gradient(135deg, #004397 0%, #0a58ca 100%);
+      --brand-shadow: rgba(0, 67, 151, 0.45);
+    }
+
+    :root[data-accent="fern"] {
+      --primary: #86efac;
+      --on-primary: #052e16;
+      --primary-container: #14532d;
+      --on-primary-container: #dcfce7;
+      --brand-grad: linear-gradient(135deg, #14532d 0%, #166534 100%);
+      --brand-shadow: rgba(20, 83, 45, 0.5);
+    }
+
+    :root[data-accent="chrysanthemum"] {
+      --primary: #fda4af;
+      --on-primary: #4c0519;
+      --primary-container: #881337;
+      --on-primary-container: #ffe4e6;
+      --brand-grad: linear-gradient(135deg, #881337 0%, #be123c 100%);
+      --brand-shadow: rgba(136, 19, 55, 0.5);
+    }
+
+    :root[data-accent="curry"] {
+      --primary: #fcd34d;
+      --on-primary: #451a03;
+      --primary-container: #78350f;
+      --on-primary-container: #fef3c7;
+      --brand-grad: linear-gradient(135deg, #78350f 0%, #b45309 100%);
+      --brand-shadow: rgba(120, 53, 15, 0.5);
+    }
+
+    :root[data-accent="lilac"] {
+      --primary: #d8b4fe;
+      --on-primary: #2e1065;
+      --primary-container: #581c87;
+      --on-primary-container: #f3e8ff;
+      --brand-grad: linear-gradient(135deg, #581c87 0%, #7e22ce 100%);
+      --brand-shadow: rgba(88, 28, 135, 0.5);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      height: 100%;
+      background: var(--bg);
+      color: var(--on-surface);
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, sans-serif;
+      font-variant-numeric: tabular-nums;
+      overflow-x: hidden;
+    }
+
+    .app-shell {
+      max-width: 440px;
+      min-height: 100dvh;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      background: var(--bg);
+      position: relative;
+    }
+
+    /* Top App Bar */
+    .top-bar {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: color-mix(in srgb, #000000 92%, transparent);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      padding: calc(12px + env(safe-area-inset-top)) 16px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      border-bottom: 1px solid color-mix(in srgb, var(--outline-variant) 55%, transparent);
+    }
+
+    .top-bar-main, .top-calc-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      width: 100%;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand-icon {
+      height: 36px;
+      padding: 0 12px;
+      border-radius: 11px;
+      background: var(--brand-grad);
+      color: var(--on-primary-container);
+      font-size: 13.5px;
+      font-weight: 800;
+      letter-spacing: 0.4px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 2px 8px var(--brand-shadow);
+    }
+
+    .brand-title {
+      font-size: 18px;
+      font-weight: 800;
+      letter-spacing: -0.3px;
+      line-height: 1.05;
+      color: var(--on-surface);
+    }
+
+    .brand-tagline {
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0.2px;
+      color: var(--primary);
+      margin-top: 2px;
+      line-height: 1;
+    }
+
+    .top-status-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: var(--surface);
+      border: 1px solid color-mix(in srgb, var(--outline-variant) 45%, transparent);
+      border-radius: 10px;
+      padding: 5px 10px;
+      font-size: 11px;
+    }
+
+    .status-live {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      color: var(--on-surface-variant);
+      font-weight: 600;
+    }
+
+    .status-sources {
+      color: var(--outline);
+      font-weight: 600;
+      font-size: 10.5px;
+    }
+
+    .status-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #16a34a;
+      display: inline-block;
+    }
+
+    .status-dot.syncing {
+      background: #f59e0b;
+      animation: pulse 1s infinite;
+    }
+
+    .status-dot.offline {
+      background: var(--outline);
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.35; }
+    }
+
+    .back-lobby-btn {
+      height: 38px;
+      padding: 0 14px 0 10px;
+      border: none;
+      border-radius: var(--radius-pill);
+      background: var(--surface-container-high);
+      color: var(--on-surface);
+      font-size: 13.5px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      cursor: pointer;
+    }
+
+    .back-lobby-btn:active { transform: scale(0.95); }
+
+    .calc-header-badge {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--on-surface-variant);
+    }
+
+    .top-actions {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .icon-btn {
+      width: 34px;
+      height: 34px;
+      padding: 0;
+      border: 1px solid color-mix(in srgb, var(--outline-variant) 50%, transparent);
+      border-radius: 50%;
+      background: var(--surface-container);
+      color: var(--on-surface);
+      font-size: 13.5px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+
+    .icon-btn.support-mini {
+      background: var(--tertiary-container);
+      color: var(--on-tertiary-container);
+      border-color: color-mix(in srgb, var(--tertiary) 35%, transparent);
+    }
+
+    .icon-btn:active { transform: scale(0.92); }
+
+    .spin { animation: spin 0.7s linear infinite; }
+
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+
+    /* Main Content */
+    .main-content {
+      flex: 1;
+      padding: 14px 16px calc(86px + env(safe-area-inset-bottom));
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    @keyframes fadeSlideIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* LOBBY 2x2 + MULTIMONEDA + GRÁFICA SEMANAL */
+    .lobby-view {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      animation: fadeSlideIn 0.2s ease;
+    }
+
+    .lobby-grid-2x2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 9px;
+    }
+
+    .lobby-grid-card {
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.025) 0%, rgba(255, 255, 255, 0) 100%), var(--surface);
+      border: 1px solid rgba(255, 255, 255, 0.075);
+      border-radius: 22px;
+      padding: 16px 15px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+      min-height: 132px;
+      cursor: pointer;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.78), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+      transition: transform 0.14s cubic-bezier(0.2, 0, 0, 1), border-color 0.18s ease, background-color 0.18s ease;
+    }
+
+    .lobby-grid-card:active { transform: scale(0.97); }
+    .lobby-grid-card.binance-card { border-color: color-mix(in srgb, var(--binance) 40%, transparent); }
+    .lobby-grid-card.custom-card { border-color: color-mix(in srgb, var(--custom) 45%, transparent); }
+
+    .lobby-card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
+
+    .lobby-coin-title {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--on-surface-variant);
+    }
+
+    .lobby-coin-rate {
+      font-size: 19px;
+      font-weight: 800;
+      color: var(--on-surface);
+      letter-spacing: -0.4px;
+    }
+
+    .lobby-card-foot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
+
+    .lobby-enter-tag {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--primary);
+      background: var(--primary-container);
+      padding: 4px 10px;
+      border-radius: var(--radius-pill);
+      white-space: nowrap;
+    }
+
+    .lobby-enter-tag.binance {
+      color: var(--on-binance-container);
+      background: var(--binance-container);
+    }
+
+    .lobby-enter-tag.custom {
+      color: var(--on-custom-container);
+      background: var(--custom-container);
+    }
+
+    .trend-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      font-size: 10.5px;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: var(--radius-pill);
+      background: var(--surface-container-high);
+      color: var(--on-surface-variant);
+    }
+
+    .trend-badge.up {
+      background: rgba(22, 163, 74, 0.16);
+      color: #4ade80;
+    }
+
+    .trend-badge.down {
+      background: rgba(239, 68, 68, 0.16);
+      color: #f87171;
+    }
+
+    /* Multimoneda integrado en Lobby */
+    .multi-input-card {
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.025) 0%, rgba(255, 255, 255, 0) 100%), var(--surface);
+      border: 1px solid color-mix(in srgb, var(--primary) 26%, rgba(255, 255, 255, 0.07));
+      border-radius: 22px;
+      padding: 13px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      box-shadow: 0 6px 22px rgba(0, 0, 0, 0.75), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+    }
+
+    .multi-base-row {
+      display: grid;
+      grid-template-columns: auto 1fr;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .multi-curr-btn {
+      height: 40px;
+      padding: 0 12px;
+      border: 1px solid var(--outline-variant);
+      border-radius: 14px;
+      background: var(--surface-container-high);
+      color: var(--primary);
+      font-size: 12.5px;
+      font-weight: 800;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .multi-curr-btn:active { transform: scale(0.95); }
+
+    .multi-amount-box {
+      height: 40px;
+      padding: 0 12px;
+      border-radius: 14px;
+      background: var(--surface-container);
+      border: 1px solid color-mix(in srgb, var(--outline-variant) 60%, transparent);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      cursor: pointer;
+    }
+
+    .multi-amount-val {
+      font-size: 19px;
+      font-weight: 800;
+      color: var(--on-surface);
+      letter-spacing: -0.4px;
+    }
+
+    .multi-chips-row {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 5px;
+    }
+
+    .multi-grid-cards {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 7px;
+    }
+
+    .multi-rate-tile.full-span { grid-column: 1 / -1; }
+
+    .multi-rate-tile {
+      background: var(--surface-container);
+      border: 1px solid color-mix(in srgb, var(--outline-variant) 50%, transparent);
+      border-radius: 16px;
+      padding: 9px 11px;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+
+    .multi-rate-tile.binance { border-color: color-mix(in srgb, var(--binance) 38%, transparent); }
+
+    .multi-tile-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--on-surface-variant);
+    }
+
+    .multi-tile-val {
+      font-size: 15.5px;
+      font-weight: 800;
+      color: var(--on-surface);
+      letter-spacing: -0.3px;
+    }
+
+    .lobby-weekly-card {
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.02) 0%, rgba(255, 255, 255, 0) 100%), var(--surface);
+      border: 1px solid rgba(255, 255, 255, 0.075);
+      border-radius: 22px;
+      padding: 14px 15px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      box-shadow: 0 6px 22px rgba(0, 0, 0, 0.78), inset 0 1px 0 rgba(255, 255, 255, 0.05);
+    }
+
+    .weekly-legend {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 10.5px;
+      font-weight: 700;
+      color: var(--on-surface-variant);
+    }
+
+    .weekly-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      display: inline-block;
+      margin-right: 4px;
+    }
+
+    .weekly-chart-wrap {
+      width: 100%;
+      height: 140px;
+      background: var(--surface-container);
+      border-radius: 16px;
+      padding: 10px 8px 6px;
+      border: 1px solid color-mix(in srgb, var(--outline-variant) 45%, transparent);
+    }
+
+    .weekly-chart-wrap svg {
+      width: 100%;
+      height: 100%;
+      overflow: visible;
+    }
+
+    /* CALCULADORA INDIVIDUAL MINIMALISTA */
+    .pulsar-calc-view {
+      display: none;
+      flex-direction: column;
+      gap: 14px;
+      animation: fadeSlideIn 0.2s ease;
+    }
+
+    .calc-rate-strip {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 7px 14px;
+      border-radius: var(--radius-pill);
+      background: var(--surface);
+      border: 1px solid color-mix(in srgb, var(--outline-variant) 55%, transparent);
+      font-size: 12px;
+      gap: 8px;
+    }
+
+    .calc-rate-strip strong { color: var(--primary); font-weight: 800; }
+    .calc-rate-strip.binance-banner strong { color: var(--binance); }
+    .calc-rate-strip.custom-banner strong { color: var(--custom); }
+
+    .edit-custom-rate-btn {
+      border: none;
+      background: var(--custom-container);
+      color: var(--on-custom-container);
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: var(--radius-pill);
+      cursor: pointer;
+    }
+
+    .p2p-selector {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+    }
+
+    .p2p-pill {
+      border: 1px solid color-mix(in srgb, var(--outline-variant) 55%, transparent);
+      background: var(--surface);
+      color: var(--on-surface-variant);
+      border-radius: 12px;
+      padding: 6px 4px;
+      text-align: center;
+      cursor: pointer;
+      font-size: 11px;
+      font-weight: 600;
+    }
+
+    .p2p-pill.active {
+      background: var(--binance-container);
+      color: var(--on-binance-container);
+      border-color: var(--binance);
+      font-weight: 700;
+    }
+
+    .p2p-pill span {
+      display: block;
+      font-size: 12px;
+      font-weight: 800;
+      margin-top: 1px;
+    }
+
+    .converter-unified-card {
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.025) 0%, rgba(255, 255, 255, 0) 100%), var(--surface);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 26px;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.8), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+    }
+
+    /* Identidad cromática propia por moneda */
+    .coin-id-usd {
+      --coin-accent: #60a5fa;
+      --coin-accent-soft: rgba(96, 165, 250, 0.14);
+      --coin-accent-border: rgba(96, 165, 250, 0.34);
+      --coin-tag-bg: rgba(30, 64, 175, 0.45);
+      --coin-tag-fg: #dbeafe;
+    }
+
+    .coin-id-eur {
+      --coin-accent: #fb7185;
+      --coin-accent-soft: rgba(251, 113, 133, 0.14);
+      --coin-accent-border: rgba(251, 113, 133, 0.34);
+      --coin-tag-bg: rgba(136, 19, 55, 0.48);
+      --coin-tag-fg: #ffe4e6;
+    }
+
+    .coin-id-usdt {
+      --coin-accent: #fbbf24;
+      --coin-accent-soft: rgba(251, 191, 36, 0.14);
+      --coin-accent-border: rgba(251, 191, 36, 0.36);
+      --coin-tag-bg: rgba(120, 53, 15, 0.5);
+      --coin-tag-fg: #fef3c7;
+    }
+
+    .coin-id-custom {
+      --coin-accent: #9ca3af;
+      --coin-accent-soft: rgba(156, 163, 175, 0.14);
+      --coin-accent-border: rgba(156, 163, 175, 0.34);
+      --coin-tag-bg: rgba(55, 65, 81, 0.52);
+      --coin-tag-fg: #f3f4f6;
+    }
+
+    .lobby-grid-card[data-coin] {
+      border-color: var(--coin-accent-border);
+      background: linear-gradient(180deg, var(--coin-accent-soft) 0%, rgba(255, 255, 255, 0) 65%), var(--surface);
+    }
+
+    .lobby-grid-card[data-coin] .lobby-coin-title {
+      color: var(--coin-accent);
+    }
+
+    .lobby-grid-card[data-coin] .lobby-enter-tag {
+      background: var(--coin-tag-bg);
+      color: var(--coin-tag-fg);
+    }
+
+    .pulsar-calc-view[data-coin] .calc-rate-strip {
+      border-color: var(--coin-accent-border);
+    }
+
+    .pulsar-calc-view[data-coin] .calc-rate-strip strong {
+      color: var(--coin-accent);
+    }
+
+    .pulsar-calc-view[data-coin] .converter-unified-card {
+      border-color: var(--coin-accent-border);
+      background: linear-gradient(180deg, var(--coin-accent-soft) 0%, rgba(255, 255, 255, 0) 55%), var(--surface);
+    }
+
+    .pulsar-calc-view[data-coin] .amount-currency,
+    .pulsar-calc-view[data-coin] .big-result {
+      color: var(--coin-accent);
+    }
+
+    .pulsar-calc-view[data-coin] .swap-circle-btn {
+      border-color: var(--coin-accent-border);
+      color: var(--coin-accent);
+    }
+
+    .converter-unified-card.binance-accent { border-color: color-mix(in srgb, var(--binance) 35%, transparent); }
+    .converter-unified-card.custom-accent { border-color: color-mix(in srgb, var(--custom) 40%, transparent); }
+
+    .conv-block {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .conv-block-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--on-surface-variant);
+    }
+
+    .conv-input-line {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      padding: 8px 4px;
+      cursor: ew-resize;
+      user-select: none;
+      -webkit-user-select: none;
+      touch-action: pan-y;
+    }
+
+    .amount-currency {
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--primary);
+    }
+
+    .amount-display {
+      font-size: 36px;
+      font-weight: 800;
+      letter-spacing: -1px;
+      color: var(--on-surface);
+      text-align: right;
+      line-height: 1.05;
+    }
+
+    .quick-chips-bar {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 6px;
+      margin-top: 4px;
+    }
+
+    .q-chip {
+      height: 30px;
+      border: 1px solid color-mix(in srgb, var(--outline-variant) 45%, transparent);
+      border-radius: var(--radius-pill);
+      background: var(--surface-container);
+      color: var(--on-surface-variant);
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.1s ease;
+    }
+
+    .q-chip:active { transform: scale(0.94); }
+
+    .q-chip.reset {
+      color: var(--error);
+      border-color: color-mix(in srgb, var(--error) 25%, transparent);
+    }
+
+    .conv-divider-row {
+      position: relative;
+      display: flex;
+      align-items: center;
+      margin: 14px 0;
+    }
+
+    .conv-divider-line {
+      width: 100%;
+      height: 1px;
+      background: color-mix(in srgb, var(--outline-variant) 50%, transparent);
+    }
+
+    .swap-circle-btn {
+      position: absolute;
+      right: 6px;
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      border: 1px solid color-mix(in srgb, var(--primary) 40%, transparent);
+      background: var(--surface-container-high);
+      color: var(--primary);
+      font-size: 16px;
+      font-weight: 800;
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      transition: transform 0.18s ease;
+    }
+
+    .swap-circle-btn:active { transform: scale(0.9) rotate(180deg); }
+
+    .big-result {
+      font-size: 34px;
+      font-weight: 800;
+      letter-spacing: -0.8px;
+      color: var(--primary);
+      line-height: 1.1;
+      padding: 4px 0;
+      word-break: break-word;
+    }
+
+    .converter-unified-card.binance-accent .big-result { color: var(--binance); }
+    .converter-unified-card.custom-accent .big-result { color: var(--custom); }
+
+    .conv-footer-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-top: 8px;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .tax-pills-row {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .tax-pill {
+      border: 1px solid color-mix(in srgb, var(--outline-variant) 55%, transparent);
+      background: transparent;
+      color: var(--outline);
+      font-size: 11px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: var(--radius-pill);
+      cursor: pointer;
+    }
+
+    .tax-pill.active {
+      background: var(--tertiary-container);
+      color: var(--on-tertiary-container);
+      border-color: var(--tertiary);
+    }
+
+    .calc-bottom-actions {
+      display: grid;
+      grid-template-columns: 1fr 1.4fr;
+      gap: 10px;
+    }
+
+    .primary-action-btn {
+      width: 100%;
+      height: 46px;
+      border: none;
+      border-radius: var(--radius-pill);
+      background: var(--surface-container-high);
+      color: var(--on-surface);
+      font-size: 13.5px;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+    }
+
+    .primary-action-btn:active { transform: scale(0.97); }
+    .whatsapp-btn { background: #15803d; color: #ffffff; }
+
+    /* Botones oscuros unificados (evita botones claros) */
+    .dark-pill-btn {
+      border: 1px solid color-mix(in srgb, var(--primary) 30%, rgba(255, 255, 255, 0.06));
+      background: #161b26;
+      color: var(--primary);
+      font-size: 11.5px;
+      font-weight: 700;
+      min-height: 32px;
+      padding: 6px 13px;
+      border-radius: var(--radius-pill);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.1s ease, background-color 0.15s ease;
+    }
+
+    .hist-rate-banner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 8px 13px;
+      border-radius: 14px;
+      background: color-mix(in srgb, var(--binance-container) 75%, var(--surface));
+      border: 1px solid color-mix(in srgb, var(--binance) 35%, transparent);
+      font-size: 11.5px;
+      color: var(--on-binance-container);
+    }
+
+    .dark-pill-btn:active {
+      transform: scale(0.95);
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+
+    .dark-pill-btn.danger {
+      color: var(--error);
+      border-color: color-mix(in srgb, var(--error) 35%, transparent);
+    }
+
+    /* MODO CLARO OPCIONAL */
+    :root[data-theme="light"] {
+      --bg: #f4f6fa;
+      --surface: #ffffff;
+      --surface-container: #eef1f7;
+      --surface-container-high: #e2e7f0;
+      --on-surface: #0f172a;
+      --on-surface-variant: #475569;
+      --outline: #64748b;
+      --outline-variant: #cbd5e1;
+      --primary: #0a58ca;
+      --on-primary: #ffffff;
+      --primary-container: #dbeafe;
+      --on-primary-container: #002e6b;
+      --tertiary: #0f766e;
+      --tertiary-container: #ccfbf1;
+      --on-tertiary-container: #115e59;
+      --binance: #b45309;
+      --binance-container: #fef3c7;
+      --on-binance-container: #78350f;
+      --custom: #4b5563;
+      --custom-container: #e5e7eb;
+      --on-custom-container: #1f2937;
+    }
+
+    :root[data-theme="light"] .top-bar {
+      background: color-mix(in srgb, #f4f6fa 92%, transparent);
+    }
+
+    :root[data-theme="light"] .floating-dock {
+      background: color-mix(in srgb, #ffffff 88%, transparent);
+    }
+
+    :root[data-theme="light"] .dark-pill-btn {
+      background: #e2e8f0;
+      color: #0f172a;
+    }
+
+    /* AJUSTES ESTILO SUBMENÚS */
+    .settings-menu-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .settings-menu-row {
+      width: 100%;
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.025) 0%, rgba(255, 255, 255, 0) 100%), var(--surface);
+      border: 1px solid rgba(255, 255, 255, 0.075);
+      border-radius: 18px;
+      padding: 13px 15px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      cursor: pointer;
+      text-align: left;
+      color: var(--on-surface);
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.05);
+      transition: transform 0.12s ease, border-color 0.15s ease;
+    }
+
+    .settings-menu-row:active {
+      transform: scale(0.98);
+      border-color: var(--primary);
+    }
+
+    .settings-menu-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+    }
+
+    .settings-menu-icon {
+      width: 38px;
+      height: 38px;
+      border-radius: 12px;
+      background: var(--surface-container);
+      border: 1px solid color-mix(in srgb, var(--outline-variant) 55%, transparent);
+      display: grid;
+      place-items: center;
+      font-size: 17px;
+      flex-shrink: 0;
+    }
+
+    .settings-menu-title {
+      font-size: 14px;
+      font-weight: 800;
+      color: var(--on-surface);
+      line-height: 1.2;
+    }
+
+    .settings-menu-desc {
+      font-size: 11.5px;
+      color: var(--outline);
+      margin-top: 2px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .settings-chevron {
+      font-size: 16px;
+      color: var(--outline);
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+
+    .subview-header {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 2px;
+    }
+
+    .subview-back-btn {
+      height: 34px;
+      padding: 0 12px 0 8px;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: var(--radius-pill);
+      background: var(--surface-container);
+      color: var(--on-surface);
+      font-size: 12.5px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      cursor: pointer;
+    }
+
+    .subview-title {
+      font-size: 15px;
+      font-weight: 800;
+      color: var(--on-surface);
+    }
+
+    .toggle-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      background: var(--surface-container);
+      border-radius: 15px;
+      padding: 12px 13px;
+    }
+
+    .switch-btn {
+      width: 46px;
+      height: 26px;
+      border-radius: var(--radius-pill);
+      border: none;
+      background: var(--surface-container-high);
+      position: relative;
+      cursor: pointer;
+      flex-shrink: 0;
+      transition: background-color 0.18s ease;
+    }
+
+    .switch-btn.on {
+      background: var(--primary);
+    }
+
+    .switch-btn::after {
+      content: "";
+      position: absolute;
+      top: 3px;
+      left: 3px;
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      background: #ffffff;
+      transition: transform 0.18s ease;
+    }
+
+    .switch-btn.on::after {
+      transform: translateX(20px);
+    }
+
+    .retention-pills {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 7px;
+    }
+
+    .retention-pill {
+      height: 36px;
+      border-radius: 12px;
+      border: 1px solid color-mix(in srgb, var(--outline-variant) 55%, transparent);
+      background: var(--surface-container);
+      color: var(--on-surface-variant);
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .retention-pill.active {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      border-color: var(--primary);
+    }
+
+    .privacy-masked .big-result,
+    .privacy-masked .multi-tile-val,
+    .privacy-masked #multiAvgVal {
+      filter: blur(8px);
+      user-select: none;
+    }
+
+    .telegram-link-btn {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      text-decoration: none;
+      background: var(--surface-container);
+      border: 1px solid color-mix(in srgb, var(--primary) 30%, transparent);
+      border-radius: 15px;
+      padding: 12px 14px;
+      color: var(--on-surface);
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    /* HISTORIAL & AJUSTES */
+    .panel-view {
+      display: none;
+      flex-direction: column;
+      gap: 12px;
+      animation: fadeSlideIn 0.2s ease;
+    }
+
+    .section-card {
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.02) 0%, rgba(255, 255, 255, 0) 100%), var(--surface);
+      border: 1px solid rgba(255, 255, 255, 0.075);
+      border-radius: 22px;
+      padding: 14px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.72), inset 0 1px 0 rgba(255, 255, 255, 0.05);
+    }
+
+    .section-title {
+      font-size: 13.5px;
+      font-weight: 800;
+      color: var(--on-surface);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .section-sub {
+      font-size: 11.5px;
+      color: var(--outline);
+      margin-top: -5px;
+    }
+
+    .theme-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 7px;
+    }
+
+    .theme-option {
+      width: 100%;
+      border: 1px solid color-mix(in srgb, var(--outline-variant) 55%, transparent);
+      background: var(--surface-container);
+      color: var(--on-surface);
+      border-radius: 14px;
+      padding: 10px 13px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 13.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .theme-option.active {
+      border-color: var(--primary);
+      background: var(--surface-container-high);
+    }
+
+    .theme-swatch {
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      border: 2px solid rgba(255, 255, 255, 0.25);
+      flex-shrink: 0;
+    }
+
+    .faq-item {
+      background: var(--surface-container);
+      border-radius: 16px;
+      margin-bottom: 8px;
+      overflow: hidden;
+    }
+
+    .faq-q {
+      width: 100%;
+      border: none;
+      background: transparent;
+      color: var(--on-surface);
+      padding: 13px 14px;
+      text-align: left;
+      font-size: 13.5px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      cursor: pointer;
+    }
+
+    .faq-a {
+      display: none;
+      padding: 0 14px 13px;
+      font-size: 12.5px;
+      line-height: 1.45;
+      color: var(--on-surface-variant);
+    }
+
+    .faq-item.open .faq-a { display: block; }
+
+    /* Floating Pill Dock */
+    .floating-dock {
+      position: fixed;
+      bottom: calc(14px + env(safe-area-inset-bottom));
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 40;
+      background: color-mix(in srgb, #12151d 86%, transparent);
+      backdrop-filter: blur(22px);
+      -webkit-backdrop-filter: blur(22px);
+      border: 1px solid color-mix(in srgb, var(--outline-variant) 70%, transparent);
+      border-radius: var(--radius-pill);
+      padding: 5px;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.8), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+    }
+
+    .dock-item {
+      height: 38px;
+      padding: 0 11px;
+      border: none;
+      border-radius: var(--radius-pill);
+      background: transparent;
+      color: var(--on-surface-variant);
+      font-size: 12px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .dock-item:active { transform: scale(0.94); }
+
+    .dock-item.active {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+
+    /* Backdrop & Numpad & Support Modal */
+    .sheet-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.55);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease;
+      z-index: 80;
+    }
+
+    .sheet-backdrop.open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .floating-pad, .modal-sheet {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      max-width: 440px;
+      margin: 0 auto;
+      background: var(--surface);
+      border-radius: 26px 26px 0 0;
+      padding: 16px 18px calc(20px + env(safe-area-inset-bottom));
+      box-shadow: 0 -8px 30px rgba(0, 0, 0, 0.55);
+      transform: translateY(105%);
+      transition: transform 0.24s cubic-bezier(0.2, 0, 0, 1);
+      z-index: 90;
+    }
+
+    .floating-pad.open, .modal-sheet.open {
+      transform: translateY(0);
+    }
+
+    .pad-header, .modal-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 10px;
+    }
+
+    .pad-target-label {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--on-surface-variant);
+    }
+
+    .pad-preview {
+      font-size: 22px;
+      font-weight: 800;
+      color: var(--primary);
+    }
+
+    .pad-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+
+    .f-key {
+      height: 48px;
+      border: none;
+      border-radius: 14px;
+      background: var(--surface-container);
+      color: var(--on-surface);
+      font-size: 20px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .f-key:active {
+      transform: scale(0.95);
+      background: var(--surface-container-high);
+    }
+
+    .pad-actions {
+      display: grid;
+      grid-template-columns: 1fr 2fr;
+      gap: 8px;
+      margin-top: 8px;
+    }
+
+    .f-clear {
+      height: 44px;
+      border: none;
+      border-radius: 14px;
+      background: var(--error-container);
+      color: var(--on-error-container);
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .f-done {
+      height: 44px;
+      border: none;
+      border-radius: 14px;
+      background: var(--primary);
+      color: var(--on-primary);
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .modal-title { font-size: 17px; font-weight: 800; }
+
+    .support-card {
+      background: var(--surface-container);
+      border-radius: 18px;
+      padding: 14px 16px;
+      border: 1px solid color-mix(in srgb, var(--tertiary) 35%, transparent);
+    }
+
+    .support-card.binance { border-color: color-mix(in srgb, var(--binance) 38%, transparent); }
+
+    .support-card-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 10px;
+      gap: 8px;
+    }
+
+    .support-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 13.5px;
+      gap: 8px;
+    }
+
+    .support-value-group {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .binance-id-box {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      background: var(--surface-container-high);
+      padding: 9px 12px;
+      border-radius: 12px;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: calc(22px + env(safe-area-inset-bottom));
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      background: var(--on-surface);
+      color: var(--surface);
+      padding: 9px 16px;
+      border-radius: var(--radius-pill);
+      font-size: 12.5px;
+      font-weight: 700;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+      z-index: 120;
+      white-space: nowrap;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <header class="top-bar">
+      <div class="top-bar-main" id="lobbyTopMain">
+        <div class="brand">
+          <div class="brand-icon" aria-hidden="true">DEAM</div>
+          <div>
+            <div class="brand-title">Pulsar</div>
+            <div class="brand-tagline">Menudeo al instante</div>
+          </div>
+        </div>
+
+        <div class="top-actions">
+          <button type="button" class="icon-btn" id="btnSync" title="Actualizar tasas">
+            <svg id="syncIcon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/>
+              <path d="M3 3v5h5"/>
+              <path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16"/>
+              <path d="M16 16h5v5"/>
+            </svg>
+          </button>
+          <button type="button" class="icon-btn support-mini" id="btnOpenSupport" title="Apoyar el proyecto">☕</button>
+        </div>
+      </div>
+
+      <div class="top-status-bar" id="lobbyStatusBar">
+        <div class="status-live">
+          <span id="statusDot" class="status-dot"></span>
+          <span id="syncText">Listo</span>
+        </div>
+        <button type="button" class="status-sources" id="btnOpenLegalModal" style="background:none;border:none;cursor:pointer;padding:0;text-decoration:underline;text-underline-offset:2px;">© Erick - 2027</button>
+      </div>
+
+      <div class="top-calc-bar" id="calcTopBar" style="display:none;">
+        <button type="button" class="back-lobby-btn" id="btnBackToLobby">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M15 18l-6-6 6-6"/>
+          </svg>
+          Volver al Inicio
+        </button>
+        <span class="calc-header-badge" id="calcHeaderBadge">BCV · USD</span>
+      </div>
+    </header>
+
+    <main class="main-content">
+      <!-- LOBBY MINIMALISTA 2x2 -->
+      <section class="lobby-view" id="lobbyView">
+        <div class="lobby-grid-2x2">
+          <div class="lobby-grid-card coin-id-usd" data-view="usd" data-coin="usd">
+            <div class="lobby-card-top">
+              <span class="lobby-coin-title">$ BCV</span>
+              <span class="trend-badge" id="lobbyUsdTrend">● 0,0%</span>
+            </div>
+            <span class="lobby-coin-rate" id="lobbyUsdVal">Bs. 0,00</span>
+            <div class="lobby-card-foot">
+              <span style="font-size:10px;color:var(--outline);line-height:1.25;">Oficial · Lun–Vie</span>
+              <span class="lobby-enter-tag">Calcular</span>
+            </div>
+          </div>
+
+          <div class="lobby-grid-card coin-id-eur" data-view="eur" data-coin="eur">
+            <div class="lobby-card-top">
+              <span class="lobby-coin-title">€ BCV</span>
+              <span class="trend-badge" id="lobbyEurTrend">● 0,0%</span>
+            </div>
+            <span class="lobby-coin-rate" id="lobbyEurVal">Bs. 0,00</span>
+            <div class="lobby-card-foot">
+              <span style="font-size:10px;color:var(--outline);line-height:1.25;">Oficial · Lun–Vie</span>
+              <span class="lobby-enter-tag">Calcular</span>
+            </div>
+          </div>
+
+          <div class="lobby-grid-card binance-card coin-id-usdt" data-view="usdt" data-coin="usdt">
+            <div class="lobby-card-top">
+              <span class="lobby-coin-title">USDT P2P</span>
+              <span class="trend-badge" id="lobbyUsdtTrend">● 0,0%</span>
+            </div>
+            <span class="lobby-coin-rate" id="lobbyUsdtVal">Bs. 0,00</span>
+            <div class="lobby-card-foot">
+              <span style="font-size:10px;color:var(--outline);line-height:1.25;">Volatilidad P2P</span>
+              <span class="lobby-enter-tag binance">Calcular</span>
+            </div>
+          </div>
+
+          <div class="lobby-grid-card custom-card coin-id-custom" data-view="custom" data-coin="custom">
+            <div class="lobby-card-top">
+              <span class="lobby-coin-title" id="lobbyCustomTitle">Personalizada</span>
+              <span style="font-size:10px;color:var(--coin-accent);font-weight:700;">Manual</span>
+            </div>
+            <span class="lobby-coin-rate" id="lobbyCustomVal">Bs. 0,00</span>
+            <div class="lobby-card-foot">
+              <span style="font-size:10px;color:var(--outline);line-height:1.25;">A elección</span>
+              <span class="lobby-enter-tag custom">Definir</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- VISTA INDEPENDIENTE: MULTIMONEDA -->
+      <section class="panel-view" id="multiView">
+        <div class="multi-input-card">
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;">
+            <span style="font-size:13px;font-weight:800;color:var(--on-surface);">⚡ Cálculo rápido multimoneda</span>
+            <div style="display:flex;gap:6px;">
+              <button type="button" class="dark-pill-btn" id="btnCopyMultiAll">📋 Copiar</button>
+              <button type="button" class="dark-pill-btn" id="btnMultiShareWa">💬 WA</button>
+            </div>
+          </div>
+
+          <div class="multi-base-row">
+            <button type="button" class="multi-curr-btn" id="btnMultiBaseToggle">
+              <span id="multiBaseCode">VES Bs.</span>
+              <span style="font-size:10.5px;opacity:0.8;">⇄</span>
+            </button>
+            <div class="multi-amount-box" id="multiAmountBox" role="button" tabindex="0">
+              <span style="font-size:11px;color:var(--outline);font-weight:600;" id="multiAmountHint">Bolívares (Bs.)</span>
+              <span class="multi-amount-val" id="multiAmountDisplay">5.000</span>
+            </div>
+          </div>
+
+          <div class="multi-chips-row" id="multiChipsRow"></div>
+
+          <div class="multi-grid-cards">
+            <div class="multi-rate-tile">
+              <div class="multi-tile-head"><span>$ BCV</span><span id="multiUsdRateSub" style="font-size:10px;color:var(--outline);">Bs. 0,00</span></div>
+              <div class="multi-tile-val" id="multiUsdOut">$ 0,00</div>
+            </div>
+            <div class="multi-rate-tile">
+              <div class="multi-tile-head"><span>€ BCV</span><span id="multiEurRateSub" style="font-size:10px;color:var(--outline);">Bs. 0,00</span></div>
+              <div class="multi-tile-val" id="multiEurOut">€ 0,00</div>
+            </div>
+            <div class="multi-rate-tile binance full-span">
+              <div class="multi-tile-head"><span style="color:var(--binance);">USDT P2P</span><span id="multiUsdtRateSub" style="font-size:10px;color:var(--outline);">Bs. 0,00</span></div>
+              <div class="multi-tile-val" id="multiUsdtOut">0,00 USDT</div>
+            </div>
+          </div>
+
+          <div style="display:flex;align-items:center;justify-content:space-between;font-size:11.5px;color:var(--on-surface-variant);padding-top:4px;border-top:1px solid rgba(255,255,255,0.05);">
+            <span>Promedio (3 tasas):</span>
+            <strong style="color:var(--primary);" id="multiAvgVal">$ 0,00</strong>
+          </div>
+        </div>
+      </section>
+
+      <!-- CALCULADORA INDIVIDUAL MINIMALISTA -->
+      <section class="pulsar-calc-view" id="pulsarCalcView">
+        <div class="hist-rate-banner" id="histRateActiveBanner" style="display:none;">
+          <span id="histRateActiveText" style="font-weight:700;">🗓️ Usando tasa BCV histórica</span>
+          <button type="button" class="dark-pill-btn" id="btnRestoreLiveRate" style="min-height:26px;padding:3px 10px;font-size:11px;color:var(--binance);border-color:color-mix(in srgb, var(--binance) 45%, transparent);">Volver a actual</button>
+        </div>
+        <div class="calc-rate-strip" id="activeRateBanner">
+          <span id="calcRateTitle" style="color:var(--on-surface-variant);font-weight:600;">Tasa BCV</span>
+          <strong id="calcRateBannerVal">1 USD = Bs. 0,00</strong>
+          <button type="button" class="edit-custom-rate-btn" id="btnEditCustomRate" style="display:none;">
+            ✎ Editar
+          </button>
+        </div>
+
+        <div class="p2p-selector" id="binanceSubSelector" style="display:none;">
+          <button type="button" class="p2p-pill active" data-p2p="avg">
+            Promedio
+            <span id="p2pAvgLabel">0,00</span>
+          </button>
+          <button type="button" class="p2p-pill" data-p2p="bid">
+            Compra
+            <span id="p2pBidLabel">0,00</span>
+          </button>
+          <button type="button" class="p2p-pill" data-p2p="ask">
+            Venta
+            <span id="p2pAskLabel">0,00</span>
+          </button>
+        </div>
+
+        <div class="converter-unified-card" id="calcResultCard">
+          <div class="conv-block">
+            <div class="conv-block-head">
+              <span id="topBarLabel">Bolívares (VES)</span>
+              <span style="font-size:11px;color:var(--outline);">Toca para escribir</span>
+            </div>
+
+            <div class="conv-input-line" id="amountTouchBox" role="button" tabindex="0" aria-label="Monto a convertir">
+              <span class="amount-currency" id="amountPrefix">Bs.</span>
+              <span class="amount-display" id="amountDisplay">100</span>
+            </div>
+
+            <div class="quick-chips-bar" id="quickChipsBar"></div>
+          </div>
+
+          <div class="conv-divider-row">
+            <div class="conv-divider-line"></div>
+            <button type="button" class="swap-circle-btn" id="btnToggleDir" title="Invertir monedas">⇅</button>
+          </div>
+
+          <div class="conv-block">
+            <div class="conv-block-head">
+              <span id="bottomBarLabel">Dólares BCV ($)</span>
+              <span id="calcSubMetaRight" style="font-size:11px;color:var(--outline);">Ref. BCV Oficial</span>
+            </div>
+
+            <div class="big-result" id="calcBottomResult">$ 0,00</div>
+
+            <div class="conv-footer-meta">
+              <div class="tax-pills-row">
+                <button type="button" class="tax-pill" data-tax="0.16">+ IVA 16%</button>
+                <button type="button" class="tax-pill" data-tax="0.03">+ IGTF 3%</button>
+              </div>
+              <span id="calcSubMetaLeft" style="font-size:11px;color:var(--outline);">Sin recargos</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="calc-bottom-actions">
+          <button type="button" class="primary-action-btn" id="btnCopyBottom">📋 Copiar</button>
+          <button type="button" class="primary-action-btn whatsapp-btn" id="btnShareWhatsapp">💬 WhatsApp</button>
+        </div>
+
+        <div class="lobby-weekly-card" id="singleCoinChartCard">
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;">
+            <span style="font-size:12px;font-weight:800;color:var(--on-surface);" id="singleChartTitle">📈 Fluctuación semanal · $ BCV</span>
+            <span class="trend-badge" id="singleChartTrend">● 0,0%</span>
+          </div>
+
+          <div class="weekly-chart-wrap" id="singleCoinChartBox" style="height:122px;"></div>
+
+          <div style="display:flex;align-items:center;justify-content:space-between;font-size:10.5px;color:var(--outline);">
+            <span id="singleChartRange">Mín: Bs. 0,00 · Máx: Bs. 0,00</span>
+            <span id="singleChartStamp">Últimos 7 días</span>
+          </div>
+        </div>
+
+        <p id="calcFootnote" style="font-size:11px;color:var(--outline);text-align:center;line-height:1.35;padding:0 8px;"></p>
+      </section>
+
+      <!-- HISTORIAL: Estadística P2P vs BCV + Fluctuación + Cálculos -->
+      <section class="panel-view" id="historyView">
+        <div class="section-card">
+          <div class="section-title">
+            <span>📉 Historial de fluctuación de tasas</span>
+            <span style="font-size:11px;color:var(--outline);">Sesión</span>
+          </div>
+          <span class="section-sub">Mínimo, máximo y variación registrada durante tus sincronizaciones</span>
+          <div id="fluctuationList" style="display:flex;flex-direction:column;gap:7px;"></div>
+        </div>
+        <div class="section-card">
+       <div class="section-title">
+         <span>🗓️ Últimas 4 tasas BCV ($ y €)</span>
+         <span style="font-size:11px;color:var(--outline);">Máx. 4 días</span>
+       </div>
+       <span class="section-sub">Guarda hasta 4 días distintos; al entrar el 5.º se borra el más antiguo. Toca "Usar" para calcular.</span>
+       <div id="bcvFourDaysList" style="display:flex;flex-direction:column;gap:7px;"></div>
+     </div>
+
+      </section>
+
+      <!-- AJUSTES: Menú principal + Submenús -->
+      <section class="panel-view" id="settingsView">
+        <button type="button" class="settings-menu-row" id="btnInstallApp">
+            <div class="settings-menu-left">
+              <div class="settings-menu-icon">📲</div>
+              <div>
+                <div class="settings-menu-title">Instalar Deam Pulsar</div>
+                <div class="settings-menu-desc" id="installAppDesc">Agrégala a tus aplicaciones</div>
+              </div>
+            </div>
+            <span class="settings-chevron">›</span>
+          </button>
+        <div id="settingsMainMenu" class="settings-menu-list">
+          <button type="button" class="settings-menu-row" data-subview="personalization">
+            <div class="settings-menu-left">
+              <div class="settings-menu-icon">🎨</div>
+              <div>
+                <div class="settings-menu-title">Personalización</div>
+                <div class="settings-menu-desc" id="subdescPersonalization">Colores de interfaz y modo oscuro/claro</div>
+              </div>
+            </div>
+            <span class="settings-chevron">›</span>
+          </button>
+
+          <button type="button" class="settings-menu-row" data-subview="privacy">
+            <div class="settings-menu-left">
+              <div class="settings-menu-icon">🛡️</div>
+              <div>
+                <div class="settings-menu-title">Privacidad</div>
+                <div class="settings-menu-desc" id="subdescPrivacy">Ocultar cálculos y caché del historial</div>
+              </div>
+            </div>
+            <span class="settings-chevron">›</span>
+          </button>
+
+          <button type="button" class="settings-menu-row" data-subview="help">
+            <div class="settings-menu-left">
+              <div class="settings-menu-icon">💬</div>
+              <div>
+                <div class="settings-menu-title">Centro de ayuda</div>
+                <div class="settings-menu-desc">Canal de Telegram y preguntas frecuentes</div>
+              </div>
+            </div>
+            <span class="settings-chevron">›</span>
+          </button>
+
+          <button type="button" class="settings-menu-row" data-subview="terms">
+            <div class="settings-menu-left">
+              <div class="settings-menu-icon">📜</div>
+              <div>
+                <div class="settings-menu-title">Términos y condiciones</div>
+                <div class="settings-menu-desc">Condiciones de uso · Edición Pulsar</div>
+              </div>
+            </div>
+            <span class="settings-chevron">›</span>
+          </button>
+        </div>
+
+        <!-- Submenú: Personalización -->
+        <div id="subview-personalization" class="settings-subview" style="display:none;flex-direction:column;gap:12px;">
+          <div class="subview-header">
+            <button type="button" class="subview-back-btn" data-back-settings="true">‹ Ajustes</button>
+            <span class="subview-title">🎨 Personalización</span>
+          </div>
+
+          <div class="section-card">
+            <div class="section-title"><span>🌓 Apariencia del tema</span></div>
+            <div class="toggle-row">
+              <div>
+                <div style="font-size:13px;font-weight:700;color:var(--on-surface);" id="themeModeLabel">Modo Oscuro AMOLED</div>
+                <div style="font-size:11px;color:var(--outline);margin-top:2px;">Activa o desactiva el modo claro</div>
+              </div>
+              <button type="button" class="switch-btn" id="btnToggleLightMode" aria-label="Alternar modo claro y oscuro"></button>
+            </div>
+          </div>
+
+          <div class="section-card">
+            <div class="section-title"><span>🎨 Color de acento</span></div>
+            <span class="section-sub">Elige el color principal de la interfaz</span>
+
+            <div class="theme-grid" id="themeOptionsList">
+              <button type="button" class="theme-option active" data-accent-val="royal">
+                <span style="display:flex;align-items:center;gap:10px;">
+                  <span class="theme-swatch" style="background:#0a58ca;"></span>
+                  Azul Royal (Predeterminado)
+                </span>
+                <span class="theme-check">✓</span>
+              </button>
+              <button type="button" class="theme-option" data-accent-val="fern">
+                <span style="display:flex;align-items:center;gap:10px;">
+                  <span class="theme-swatch" style="background:#166534;"></span>
+                  Verde Helecho
+                </span>
+                <span class="theme-check" style="display:none;">✓</span>
+              </button>
+              <button type="button" class="theme-option" data-accent-val="chrysanthemum">
+                <span style="display:flex;align-items:center;gap:10px;">
+                  <span class="theme-swatch" style="background:#be123c;"></span>
+                  Rojo Crisantemo
+                </span>
+                <span class="theme-check" style="display:none;">✓</span>
+              </button>
+              <button type="button" class="theme-option" data-accent-val="curry">
+                <span style="display:flex;align-items:center;gap:10px;">
+                  <span class="theme-swatch" style="background:#b45309;"></span>
+                  Amarillo Curry
+                </span>
+                <span class="theme-check" style="display:none;">✓</span>
+              </button>
+              <button type="button" class="theme-option" data-accent-val="lilac">
+                <span style="display:flex;align-items:center;gap:10px;">
+                  <span class="theme-swatch" style="background:#7e22ce;"></span>
+                  Lila
+                </span>
+                <span class="theme-check" style="display:none;">✓</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Submenú: Privacidad -->
+        <div id="subview-privacy" class="settings-subview" style="display:none;flex-direction:column;gap:12px;">
+          <div class="subview-header">
+            <button type="button" class="subview-back-btn" data-back-settings="true">‹ Ajustes</button>
+            <span class="subview-title">🛡️ Privacidad</span>
+          </div>
+
+          <div class="section-card">
+            <div class="section-title"><span>1. Ocultar cálculos a simple vista</span></div>
+            <div class="toggle-row">
+              <div>
+                <div style="font-size:13px;font-weight:700;color:var(--on-surface);">Difuminar montos convertidos</div>
+                <div style="font-size:11px;color:var(--outline);margin-top:2px;">Protege tus resultados en pantalla frente a miradas cercanas</div>
+              </div>
+              <button type="button" class="switch-btn" id="btnToggleHideCalcs" aria-label="Ocultar cálculos a simple vista"></button>
+            </div>
+          </div>
+
+          <div class="section-card">
+            <div class="section-title"><span>2. Duración de memoria caché de historial</span></div>
+            <span class="section-sub">Tiempo que se conserva el historial guardado en este dispositivo</span>
+            <div class="retention-pills" id="cacheRetentionGroup">
+              <button type="button" class="retention-pill" data-retention="1d">1 día</button>
+              <button type="button" class="retention-pill active" data-retention="5d">5 días</button>
+              <button type="button" class="retention-pill" data-retention="1m">1 mes</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Submenú: Centro de ayuda -->
+        <div id="subview-help" class="settings-subview" style="display:none;flex-direction:column;gap:12px;">
+          <div class="subview-header">
+            <button type="button" class="subview-back-btn" data-back-settings="true">‹ Ajustes</button>
+            <span class="subview-title">💬 Centro de ayuda</span>
+          </div>
+
+          <div class="section-card">
+            <div class="section-title"><span>📡 Canal de soporte</span></div>
+            <a class="telegram-link-btn" href="https://t.me/Deamlabs" target="_blank" rel="noopener noreferrer">
+              <span>✈️ Canal de Telegram · Deam Labs</span>
+              <span style="color:var(--primary);font-size:12px;">Abrir ↗</span>
+            </a>
+          </div>
+
+          <div class="section-card">
+            <div class="section-title"><span>❓ Preguntas frecuentes</span></div>
+            <div>
+              <div class="faq-item open">
+                <button type="button" class="faq-q">1. ¿Cómo navego entre las tasas y el cálculo rápido?<span>▾</span></button>
+                <div class="faq-a">
+                  En Inicio tienes las 4 tarjetas principales ($ BCV, € BCV, USDT P2P y Personalizada): tocar una abre su calculadora dedicada con su gráfica de fluctuación. Si quieres convertir a varias tasas a la vez, ve a Rápido en la barra inferior.
+                </div>
+              </div>
+              <div class="faq-item">
+                <button type="button" class="faq-q">2. ¿De dónde salen las tasas y por qué pueden variar?<span>▾</span></button>
+                <div class="faq-a">
+                  Las tasas oficiales BCV y las de mercado P2P se consultan desde fuentes públicas y mercados activos al sincronizar. Los valores de referencia oficial no cambian fines de semana ni feriados bancarios, mientras que P2P puede variar minuto a minuto según la oferta y demanda.
+                </div>
+                </div>
+              <div class="faq-item">
+                <button type="button" class="faq-q">3. ¿Cómo uso una tasa BCV de días anteriores y configuro la personalizada?<span>▾</span></button>
+                <div class="faq-a">
+                  En Historial puedes elegir entre las últimas 4 tasas BCV registradas (Usar $ o Usar €) y verás un aviso en la calculadora con opción de volver a la tasa actual. En Personalizada, entra a su calculadora y toca Editar para definir el valor manual que necesites.
+                </div>
+                </div>
+                <div class="faq-item">
+                <button type="button" class="faq-q">4. ¿Por qué cada moneda tiene un color diferente?<span>▾</span></button>
+                <div class="faq-a">
+                  Cada tasa mantiene una identidad visual fija para que identifiques de un vistazo dónde estás operando: $ BCV en azul, € BCV en rojo crisantemo, USDT P2P en amarillo curry y Personalizada en gris.
+                </div>
+              </div>
+              <div class="faq-item" style="margin-bottom:0;">
+                <button type="button" class="faq-q">5. ¿Funciona sin conexión? <span>▾</span></button>
+                <div class="faq-a">
+                  Sí. Las últimas tasas, el historial de fluctuación y tus cálculos quedan guardados localmente en el dispositivo.
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Submenú: Términos y condiciones -->
+        <div id="subview-terms" class="settings-subview" style="display:none;flex-direction:column;gap:12px;">
+          <div class="subview-header">
+            <button type="button" class="subview-back-btn" data-back-settings="true">‹ Ajustes</button>
+            <span class="subview-title">📜 Términos y condiciones</span>
+          </div>
+
+          <div class="section-card">
+            <div class="section-title"><span>⚡ Descargo de Responsabilidad</span></div>
+            <p style="font-size:12.5px;color:var(--on-surface-variant);line-height:1.5;">
+              <strong>Deam Pulsar</strong> es una herramienta de apoyo ágil para cálculos de menudeo y referencia cambiaria. Las cotizaciones mostradas provienen de fuentes públicas y mercados consultados al momento de sincronizar, por lo que pueden variar entre operaciones, bancos o anuncios activos.
+            </p>
+          </div>
+
+          <div class="section-card">
+            <div class="section-title"><span>🧭 Responsabilidad de uso</span></div>
+            <p style="font-size:12.5px;color:var(--on-surface-variant);line-height:1.5;">
+              Cada conversión, recargo de IVA/IGTF o envío por mensajería es verificado y ejecutado bajo criterio del usuario. Deam Pulsar no actúa como casa de cambio, entidad financiera ni intermediario de pagos.
+            </p>
+          </div>
+
+          <div class="section-card">
+            <div class="section-title"><span>🌱 Evolución continua</span></div>
+            <p style="font-size:12.5px;color:var(--on-surface-variant);line-height:1.5;">
+              Al ser un proyecto en constante mejora (<strong>© Erick - 2027</strong>), estas condiciones irán refinándose junto con nuevas funciones y habilidades, sin alterar el respeto a tu privacidad local.
+            </p>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Menú Contextual Inferior -->
+    <nav class="floating-dock" id="bottomDock" aria-label="Navegación principal">
+      <button type="button" class="dock-item active" id="dockLobbyBtn" data-dock-view="lobby">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="3" y="3" width="7" height="7" rx="1.5"/>
+          <rect x="14" y="3" width="7" height="7" rx="1.5"/>
+          <rect x="14" y="14" width="7" height="7" rx="1.5"/>
+          <rect x="3" y="14" width="7" height="7" rx="1.5"/>
+        </svg>
+        Inicio
+      </button>
+      <button type="button" class="dock-item" id="dockMultiBtn" data-dock-view="multi">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/>
+        </svg>
+        Cruce
+      </button>
+      <button type="button" class="dock-item" id="dockHistoryBtn" data-dock-view="history">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="9"/>
+          <polyline points="12 7 12 12 15 15"/>
+        </svg>
+        Historial
+      </button>
+      <button type="button" class="dock-item" id="dockSettingsBtn" data-dock-view="settings">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="3"/>
+          <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/>
+        </svg>
+        Ajustes
+      </button>
+    </nav>
+  </div>
+
+  <!-- Backdrop -->
+  <div class="sheet-backdrop" id="backdrop"></div>
+
+  <!-- Teclado Flotante -->
+  <div class="floating-pad" id="floatingPad" aria-hidden="true">
+    <div class="pad-header">
+      <span class="pad-target-label" id="padTargetLabel">Escribir monto exacto</span>
+      <span class="pad-preview" id="padPreview">0</span>
+    </div>
+    <div class="pad-grid">
+      <button type="button" class="f-key" data-k="1">1</button>
+      <button type="button" class="f-key" data-k="2">2</button>
+      <button type="button" class="f-key" data-k="3">3</button>
+      <button type="button" class="f-key" data-k="4">4</button>
+      <button type="button" class="f-key" data-k="5">5</button>
+      <button type="button" class="f-key" data-k="6">6</button>
+      <button type="button" class="f-key" data-k="7">7</button>
+      <button type="button" class="f-key" data-k="8">8</button>
+      <button type="button" class="f-key" data-k="9">9</button>
+      <button type="button" class="f-key" data-k=",">,</button>
+      <button type="button" class="f-key" data-k="0">0</button>
+      <button type="button" class="f-key" data-k="BACK">⌫</button>
+    </div>
+    <div class="pad-actions">
+      <button type="button" class="f-clear" id="btnPadClear">Limpiar</button>
+      <button type="button" class="f-done" id="btnPadDone">Listo</button>
+    </div>
+  </div>
+
+  <!-- Modal Apoyo -->
+  <div class="modal-sheet" id="supportModal" aria-hidden="true">
+    <div class="modal-head">
+      <span class="modal-title">Apoyar a Deam Pulsar</span>
+      <button type="button" class="dark-pill-btn" data-close-modals="true">Cerrar</button>
+    </div>
+
+    <p style="font-size:13px;color:var(--on-surface-variant);line-height:1.45;margin-bottom:14px;text-align:center;">
+      Puedes invitarme un café. ¡Toda contribución suma para seguir mejorando el proyecto!
+    </p>
+
+    <div style="display:flex;flex-direction:column;gap:12px;">
+      <div class="support-card">
+        <div class="support-card-head">
+          <span style="font-size:15px;font-weight:800;color:var(--tertiary);">📱 Pago Móvil</span>
+          <button type="button" class="dark-pill-btn" data-copy-val="Mercantil / Banesco | V-23639351 | 04141802040" style="color:var(--tertiary);">
+            📋 Copiar todo
+          </button>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:8px;">
+          <div class="support-row">
+            <span style="color:var(--on-surface-variant);">Banco:</span>
+            <strong style="color:var(--on-surface);">Mercantil / Banesco</strong>
+          </div>
+          <div class="support-row">
+            <span style="color:var(--on-surface-variant);">Cédula:</span>
+            <div class="support-value-group">
+              <strong style="color:var(--on-surface);">V-23639351</strong>
+              <button type="button" class="dark-pill-btn" data-copy-val="23639351">Copiar</button>
+            </div>
+          </div>
+          <div class="support-row">
+            <span style="color:var(--on-surface-variant);">Teléfono:</span>
+            <div class="support-value-group">
+              <strong style="color:var(--on-surface);">04141802040</strong>
+              <button type="button" class="dark-pill-btn" data-copy-val="04141802040">Copiar</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="support-card binance">
+        <div class="support-card-head">
+          <span style="font-size:15px;font-weight:800;color:var(--binance);">🔶 Binance Pay</span>
+          <span style="font-size:11px;font-weight:700;color:var(--on-binance-container);background:var(--binance-container);padding:3px 9px;border-radius:999px;">
+            USDT / BNB / BTC
+          </span>
+        </div>
+        <div style="font-size:12px;color:var(--on-surface-variant);margin-bottom:6px;">Pay ID / Correo electrónico:</div>
+        <div class="binance-id-box">
+          <strong style="font-size:13px;color:var(--on-surface);word-break:break-all;">erickmanrique001@gmail.com</strong>
+          <button type="button" class="dark-pill-btn" data-copy-val="erickmanrique001@gmail.com" style="color:var(--binance);flex-shrink:0;">
+            📋 Copiar
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+  <!-- Modal: Derechos, Privacidad y Agradecimientos -->
+<div class="modal-sheet" id="legalModal" aria-hidden="true">
+  <div class="modal-head">
+    <span class="modal-title">© Erick - 2027 · Créditos y Avisos</span>
+    <button type="button" class="dark-pill-btn" data-close-modals="true">Cerrar</button>
+  </div>
+
+  <div style="display:flex;flex-direction:column;gap:11px;">
+    <div class="support-card" style="border-color:color-mix(in srgb, var(--primary) 35%, transparent);">
+      <div style="font-size:14px;font-weight:800;color:var(--primary);margin-bottom:5px;">⚖️ Derechos de autor</div>
+      <p style="font-size:12.5px;color:var(--on-surface-variant);line-height:1.45;">
+        © Diseño, interfaz y lógica de <strong>Deam Pulsar</strong> desarrollados por Erick. Las marcas y plataformas externas mencionadas (como BCV y Binance P2P) pertenecen a sus respectivos entes Gubernamentales o Privados.
+      </p>
+    </div>
+
+    <div class="support-card" style="border-color:color-mix(in srgb, var(--tertiary) 35%, transparent);">
+      <div style="font-size:14px;font-weight:800;color:var(--tertiary);margin-bottom:5px;">🔒 Política de privacidad</div>
+      <p style="font-size:12.5px;color:var(--on-surface-variant);line-height:1.45;">
+        Deam Pulsar no exige cuentas personales ni juridicas para su uso, ni envía tu historial ni cálculos a servidores propios. Tus preferencias, tasas guardadas y registros quedan almacenados localmente en tu dispositivo donde lo usas, y las consultas de tasas se realizan directamente hacia las fuentes públicas configuradas.
+      </p>
+    </div>
+
+    <div class="support-card binance">
+      <div style="font-size:14px;font-weight:800;color:var(--binance);margin-bottom:5px;">🙏 Agradecimientos</div>
+      <p style="font-size:12.5px;color:var(--on-surface-variant);line-height:1.45;">
+        Gracias a quienes usan la aplicación web Deam Pulsar en el día a día, comparten comentarios para mejorarla y apoyan el crecimiento del proyecto donando economicamente, esta aplicacion fue creada para ustedes.
+      </p>
+    </div>
+  </div>
+</div>
+  <div class="toast" id="toast">Copiado</div>
+
+  <script>
+    (() => {
+      const DEFAULT_GAS_URL = 'https://script.google.com/macros/s/AKfycbwiIZnF7XRAyME_TUqjaDL1sr9hFcRWCDAReQJbqBxUAcGg0_T8Xs_GXmp_ETIKig7q/exec';
+      const STORAGE_KEY = 'deam_pulsar_state_v8';
+
+      const state = {
+        activeView: 'lobby',
+        direction: 'BS_TO_DIV',
+        p2pMode: 'avg',
+        amount: 100,
+        taxRate: 0,
+        accentColor: 'royal',
+        themeMode: 'dark',
+        privacy: {
+          hideCalculations: false,
+          historyRetention: '5d',
+          lastHistoryStamp: Date.now()
+        },
+        customLabel: 'Personalizada',
+        multi: {
+          baseMode: 'BS',
+          amount: 5000
+        },
+        history: {
+       usd: [],
+       eur: [],
+       usdt: []
+     },
+     bcvFourDays: [],
+        weekly: {
+          labels: ['Lun', 'Mar', 'Mié', 'Jue', 'Vie', 'Sáb', 'Dom'],
+          usd: [912.40, 915.10, 918.50, 924.00, 931.20, 937.35, 937.35],
+          eur: [994.20, 998.80, 1004.50, 1009.10, 1014.00, 1017.34, 1017.34],
+          usdt: [1082.00, 1089.50, 1095.00, 1101.20, 1105.40, 1107.21, 1107.21]
+        },
+        historicalOverride: {
+          usd: null,
+          eur: null
+        },
+        liveRates: {
+          usd: 937.35,
+          eur: 1017.34
+        },
+        rates: {
+          usd: 937.35,
+          eur: 1017.34,
+          usdtAvg: 1107.21,
+          usdtBid: 1104.50,
+          usdtAsk: 1109.90,
+          custom: 1000.00,
+          updatedAt: null,
+          source: 'Actualizado'
+        },
+        gasUrl: DEFAULT_GAS_URL
+      };
+
+      try {
+        const saved = JSON.parse(localStorage.getItem(STORAGE_KEY));
+        if (saved) {
+          if (saved.rates && typeof saved.rates === 'object') {
+            ['usd', 'eur', 'usdtAvg', 'usdtBid', 'usdtAsk', 'custom'].forEach(k => {
+              const v = parseFloat(saved.rates[k]);
+              if (isFinite(v) && v > 0) state.rates[k] = v;
+            });
+            if (saved.rates.updatedAt) state.rates.updatedAt = saved.rates.updatedAt;
+            if (saved.rates.source) state.rates.source = saved.rates.source;
+          }
+          state.liveRates.usd = state.rates.usd;
+          state.liveRates.eur = state.rates.eur;
+          if (typeof saved.gasUrl === 'string' && saved.gasUrl.startsWith('http')) {
+            state.gasUrl = saved.gasUrl;
+          }
+          if (saved.p2pMode) state.p2pMode = saved.p2pMode;
+          if (saved.accentColor) state.accentColor = saved.accentColor;
+          if (saved.themeMode === 'light' || saved.themeMode === 'dark') state.themeMode = saved.themeMode;
+          if (saved.privacy && typeof saved.privacy === 'object') {
+            state.privacy.hideCalculations = Boolean(saved.privacy.hideCalculations);
+            if (['1d', '5d', '1m'].includes(saved.privacy.historyRetention)) {
+              state.privacy.historyRetention = saved.privacy.historyRetention;
+            }
+            if (typeof saved.privacy.lastHistoryStamp === 'number') {
+              state.privacy.lastHistoryStamp = saved.privacy.lastHistoryStamp;
+            }
+          }
+          const ttlMap = { '1d': 86400000, '5d': 5 * 86400000, '1m': 30 * 86400000 };
+          const ttl = ttlMap[state.privacy.historyRetention] || ttlMap['5d'];
+          if (state.privacy.lastHistoryStamp && (Date.now() - state.privacy.lastHistoryStamp > ttl)) {
+            state.history = { usd: [], eur: [], usdt: [] };
+            state.bcvFourDays = [];
+          }
+          if (saved.history) Object.assign(state.history, saved.history);
+          if (Array.isArray(saved.bcvFourDays)) state.bcvFourDays = saved.bcvFourDays.slice(0, 4);
+          if (saved.weekly && Array.isArray(saved.weekly.usd) && saved.weekly.usd.length >= 2) {
+            Object.assign(state.weekly, saved.weekly);
+          }
+          if (typeof saved.customLabel === 'string' && saved.customLabel.trim()) {
+            state.customLabel = saved.customLabel.trim();
+          }
+        }
+      } catch (_) {}
+
+      const persist = () => {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify({
+            rates: state.rates,
+            gasUrl: state.gasUrl,
+            p2pMode: state.p2pMode,
+            accentColor: state.accentColor,
+            themeMode: state.themeMode,
+            privacy: {
+              ...state.privacy,
+              lastHistoryStamp: Date.now()
+            },
+            customLabel: state.customLabel,
+            history: state.history,
+            bcvFourDays: state.bcvFourDays,
+            weekly: state.weekly
+          }));
+        } catch (_) {}
+      };
+
+      const haptic = (ms = 10) => {
+        try { if (navigator.vibrate) navigator.vibrate(ms); } catch (_) {}
+      };
+
+      const fmt = (num, dec = 2) => {
+        if (!isFinite(num)) return '0,00';
+        return num.toLocaleString('es-VE', {
+          minimumFractionDigits: dec,
+          maximumFractionDigits: dec
+        });
+      };
+
+      const showToast = (msg) => {
+        const el = document.getElementById('toast');
+        el.textContent = msg;
+        el.classList.add('show');
+        clearTimeout(el._t);
+        el._t = setTimeout(() => el.classList.remove('show'), 1800);
+      };
+
+      const copyText = async (text) => {
+        haptic(14);
+        try {
+          await navigator.clipboard.writeText(text);
+          showToast('Copiado: ' + text);
+        } catch (_) {
+          const ta = document.createElement('textarea');
+          ta.value = text;
+          document.body.appendChild(ta);
+          ta.select();
+          document.execCommand('copy');
+          ta.remove();
+          showToast('Copiado al portapapeles');
+        }
+      };
+
+      const getActiveP2pRate = () => {
+        if (state.p2pMode === 'bid') return state.rates.usdtBid || state.rates.usdtAvg;
+        if (state.p2pMode === 'ask') return state.rates.usdtAsk || state.rates.usdtAvg;
+        return state.rates.usdtAvg;
+      };
+
+      const getCurrentCoinMeta = () => {
+        const p2pRate = getActiveP2pRate();
+        if (state.activeView === 'eur') {
+          return {
+            code: 'EUR', badge: 'BCV · EUR', symbol: '€',
+            name: 'Euros BCV (€)', bannerTitle: 'Tasa Euro Oficial BCV',
+            rate: state.rates.eur, dec: 4, refText: 'Ref. BCV Oficial', accent: 'default'
+          };
+        }
+        if (state.activeView === 'usdt') {
+          return {
+            code: 'USDT', badge: 'Binance · P2P', symbol: 'USDT',
+            name: 'Binance P2P (USDT)', bannerTitle: 'Tasa Binance P2P',
+            rate: p2pRate, dec: 2, refText: 'Mercado P2P', accent: 'binance'
+          };
+        }
+        if (state.activeView === 'custom') {
+          return {
+            code: 'REF', badge: state.customLabel, symbol: '$',
+            name: `${state.customLabel} ($)`, bannerTitle: `Tasa ${state.customLabel}`,
+            rate: state.rates.custom, dec: 2, refText: 'Tasa a elección', accent: 'custom'
+          };
+        }
+        return {
+          code: 'USD', badge: 'BCV · USD', symbol: '$',
+          name: 'Dólares BCV ($)', bannerTitle: 'Tasa Dólar Oficial BCV',
+          rate: state.rates.usd, dec: 4, refText: 'Ref. BCV Oficial', accent: 'default'
+        };
+      };
+
+      const computeTrendMeta = (series, currentVal) => {
+        if (!series || series.length < 2 || !series[0]) return { text: '● 0,0%', cls: '' };
+        const first = series[0];
+        const pct = ((currentVal - first) / first) * 100;
+        if (Math.abs(pct) < 0.05) return { text: '● 0,0%', cls: '' };
+        if (pct > 0) return { text: `▲ +${fmt(pct, 1)}%`, cls: 'up' };
+        return { text: `▼ ${fmt(pct, 1)}%`, cls: 'down' };
+      };
+
+      const recordRatePoint = (key, val) => {
+        if (!val || !isFinite(val)) return;
+        const arr = state.history[key] || [];
+        if (arr.length === 0 || arr[arr.length - 1] !== val) {
+          arr.push(val);
+          if (arr.length > 24) arr.shift();
+          state.history[key] = arr;
+        }
+      };
+
+      const recordWeeklyPoint = (usdVal, eurVal, usdtVal) => {
+        const now = new Date();
+        const dayNames = ['Dom', 'Lun', 'Mar', 'Mié', 'Jue', 'Vie', 'Sáb'];
+        const dayLabel = `${dayNames[now.getDay()]} ${String(now.getDate()).padStart(2, '0')}`;
+        const w = state.weekly;
+        const lastIdx = w.labels.length - 1;
+        if (w.labels[lastIdx] !== dayLabel) {
+          w.labels.push(dayLabel);
+          w.usd.push(+usdVal.toFixed(2));
+          w.eur.push(+eurVal.toFixed(2));
+          w.usdt.push(+usdtVal.toFixed(2));
+          if (w.labels.length > 7) {
+            w.labels.shift(); w.usd.shift(); w.eur.shift(); w.usdt.shift();
+          }
+        } else {
+          w.usd[lastIdx] = +usdVal.toFixed(2);
+          w.eur[lastIdx] = +eurVal.toFixed(2);
+          w.usdt[lastIdx] = +usdtVal.toFixed(2);
+        }
+      };
+
+      const buildSingleCoinChartSvg = (series, strokeColor, gradId) => {
+        const vals = (series || []).filter(v => isFinite(v));
+        const n = vals.length;
+        if (!n) return '';
+        const min = Math.min(...vals);
+        const max = Math.max(...vals);
+        const span = (max - min) || 1;
+        const svgW = 360, svgH = 104;
+        const leftPad = 10, rightPad = 10, topPad = 12, bottomPad = 20;
+        const plotW = svgW - leftPad - rightPad;
+        const plotH = svgH - topPad - bottomPad;
+
+        const coords = vals.map((v, idx) => {
+          const x = leftPad + (n > 1 ? (idx / (n - 1)) * plotW : plotW / 2);
+          const y = topPad + plotH - ((v - min) / span) * plotH;
+          return { x, y };
+        });
+
+        const pointsStr = coords.map(p => `${p.x.toFixed(1)},${p.y.toFixed(1)}`).join(' ');
+        const areaStr = `${coords[0].x.toFixed(1)},${(topPad + plotH).toFixed(1)} ` +
+          pointsStr +
+          ` ${coords[coords.length - 1].x.toFixed(1)},${(topPad + plotH).toFixed(1)}`;
+
+        const gridLines = [0, 0.5, 1].map(frac => {
+          const gy = (topPad + plotH * frac).toFixed(1);
+          return `<line x1="${leftPad}" y1="${gy}" x2="${svgW - rightPad}" y2="${gy}" stroke="rgba(124,130,145,0.14)" stroke-dasharray="3 3" stroke-width="1" />`;
+        }).join('');
+
+        const dots = coords.map((p, idx) => {
+          const isLast = idx === coords.length - 1;
+          return `<circle cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="${isLast ? 3.6 : 2.2}" fill="${strokeColor}" />`;
+        }).join('');
+
+        const xLabels = (state.weekly.labels || []).slice(0, n).map((lbl, idx) => {
+          const lx = leftPad + (n > 1 ? (idx / (n - 1)) * plotW : plotW / 2);
+          return `<text x="${lx.toFixed(1)}" y="${svgH - 3}" fill="#7c8291" font-size="9.5" font-weight="700" text-anchor="middle">${lbl}</text>`;
+        }).join('');
+
+        return `<svg viewBox="0 0 ${svgW} ${svgH}" preserveAspectRatio="none">
+          <defs>
+            <linearGradient id="${gradId}" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="${strokeColor}" stop-opacity="0.28"/>
+              <stop offset="100%" stop-color="${strokeColor}" stop-opacity="0"/>
+            </linearGradient>
+          </defs>
+          ${gridLines}
+          <polygon fill="url(#${gradId})" points="${areaStr}" />
+          <polyline fill="none" stroke="${strokeColor}" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" points="${pointsStr}" />
+          ${dots}
+          ${xLabels}
+        </svg>`;
+      };
+
+      const renderSingleCoinChart = () => {
+        const card = document.getElementById('singleCoinChartCard');
+        if (!card) return;
+        const view = state.activeView;
+        if (view !== 'usd' && view !== 'eur' && view !== 'usdt') {
+          card.style.display = 'none';
+          return;
+        }
+        card.style.display = 'flex';
+        const metaMap = {
+          usd: { title: '📈 Fluctuación semanal · $ BCV', series: state.weekly.usd, current: state.liveRates.usd || state.rates.usd, color: '#60a5fa' },
+          eur: { title: '📈 Fluctuación semanal · € BCV', series: state.weekly.eur, current: state.liveRates.eur || state.rates.eur, color: '#fb7185' },
+          usdt: { title: '📈 Fluctuación semanal · USDT P2P', series: state.weekly.usdt, current: getActiveP2pRate(), color: '#fbbf24' }
+        };
+        const info = metaMap[view];
+        document.getElementById('singleChartTitle').textContent = info.title;
+
+        const trend = computeTrendMeta(info.series, info.current);
+        const badgeEl = document.getElementById('singleChartTrend');
+        badgeEl.textContent = trend.text;
+        badgeEl.className = `trend-badge ${trend.cls}`;
+
+        const validVals = info.series.filter(v => isFinite(v));
+        const minV = validVals.length ? Math.min(...validVals) : info.current;
+        const maxV = validVals.length ? Math.max(...validVals) : info.current;
+        document.getElementById('singleChartRange').textContent = `Mín: Bs. ${fmt(minV, 2)} · Máx: Bs. ${fmt(maxV, 2)}`;
+
+        document.getElementById('singleCoinChartBox').innerHTML =
+          buildSingleCoinChartSvg(info.series, info.color, `grad_${view}`);
+      };
+
+      const renderChips = () => {
+        const bar = document.getElementById('quickChipsBar');
+        const isBsTop = state.direction === 'BS_TO_DIV';
+        const chips = isBsTop
+          ? [
+              { label: '+100', val: 100 },
+              { label: '+500', val: 500 },
+              { label: '+1.000', val: 1000 },
+              { label: 'Limpiar', val: 'RESET', cls: 'reset' }
+            ]
+          : [
+              { label: '+5', val: 5 },
+              { label: '+20', val: 20 },
+              { label: '+50', val: 50 },
+              { label: 'Limpiar', val: 'RESET', cls: 'reset' }
+            ];
+
+        bar.innerHTML = chips.map(c =>
+          `<button type="button" class="q-chip ${c.cls || ''}" data-chip="${c.val}">${c.label}</button>`
+        ).join('');
+
+        bar.querySelectorAll('.q-chip').forEach(btn => {
+          btn.addEventListener('click', () => {
+            haptic(10);
+            const v = btn.dataset.chip;
+            state.amount = v === 'RESET' ? 0 : Math.max(0, +(state.amount + parseFloat(v)).toFixed(2));
+            renderAll();
+          });
+        });
+      };
+
+      const renderMultiChips = () => {
+        const row = document.getElementById('multiChipsRow');
+        const isBs = state.multi.baseMode === 'BS';
+        const items = isBs
+          ? [
+              { label: '+1.000', val: 1000 },
+              { label: '+5.000', val: 5000 },
+              { label: '+10.000', val: 10000 },
+              { label: '+50.000', val: 50000 },
+              { label: 'C', val: 'RESET', cls: 'reset' }
+            ]
+          : [
+              { label: '+5', val: 5 },
+              { label: '+20', val: 20 },
+              { label: '+50', val: 50 },
+              { label: '+100', val: 100 },
+              { label: 'C', val: 'RESET', cls: 'reset' }
+            ];
+
+        row.innerHTML = items.map(c =>
+          `<button type="button" class="q-chip ${c.cls || ''}" style="height:30px;font-size:11.5px;" data-mchip="${c.val}">${c.label}</button>`
+        ).join('');
+
+        row.querySelectorAll('[data-mchip]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            haptic(10);
+            const v = btn.dataset.mchip;
+            state.multi.amount = v === 'RESET' ? 0 : Math.max(0, +(state.multi.amount + parseFloat(v)).toFixed(2));
+            renderMulti();
+          });
+        });
+      };
+
+      const renderMulti = () => {
+        const { usd, eur } = state.rates;
+        const usdt = getActiveP2pRate();
+        const isBs = state.multi.baseMode === 'BS';
+        const amt = state.multi.amount;
+
+        document.getElementById('multiBaseCode').textContent = isBs ? 'VES Bs.' : 'Divisa $';
+        document.getElementById('multiAmountHint').textContent = isBs ? 'Bolívares (Bs.)' : 'Monto en divisa';
+        document.getElementById('multiAmountDisplay').textContent = fmt(amt, amt % 1 === 0 ? 0 : 2);
+        document.getElementById('multiUsdRateSub').textContent = `Bs. ${fmt(usd, 2)}`;
+        document.getElementById('multiEurRateSub').textContent = `Bs. ${fmt(eur, 2)}`;
+        document.getElementById('multiUsdtRateSub').textContent = `Bs. ${fmt(usdt, 2)}`;
+
+        if (isBs) {
+          const valUsd = usd > 0 ? amt / usd : 0;
+          const valEur = eur > 0 ? amt / eur : 0;
+          const valUsdt = usdt > 0 ? amt / usdt : 0;
+          document.getElementById('multiUsdOut').textContent = `$ ${fmt(valUsd, 2)}`;
+          document.getElementById('multiEurOut').textContent = `€ ${fmt(valEur, 2)}`;
+          document.getElementById('multiUsdtOut').textContent = `${fmt(valUsdt, 2)} USDT`;
+          document.getElementById('multiAvgVal').textContent = `$ ${fmt((valUsd + valEur + valUsdt) / 3, 2)}`;
+        } else {
+          const bsUsd = amt * usd;
+          const bsEur = amt * eur;
+          const bsUsdt = amt * usdt;
+          document.getElementById('multiUsdOut').textContent = `Bs. ${fmt(bsUsd, 2)}`;
+          document.getElementById('multiEurOut').textContent = `Bs. ${fmt(bsEur, 2)}`;
+          document.getElementById('multiUsdtOut').textContent = `Bs. ${fmt(bsUsdt, 2)}`;
+          document.getElementById('multiAvgVal').textContent = `Bs. ${fmt((bsUsd + bsEur + bsUsdt) / 3, 2)}`;
+        }
+      };
+
+      const renderLobby = () => {
+        const { usd, eur, custom } = state.rates;
+        const usdt = getActiveP2pRate();
+
+        document.getElementById('lobbyUsdVal').textContent = 'Bs. ' + fmt(usd, 2);
+        document.getElementById('lobbyEurVal').textContent = 'Bs. ' + fmt(eur, 2);
+        document.getElementById('lobbyUsdtVal').textContent = 'Bs. ' + fmt(usdt, 2);
+        document.getElementById('lobbyCustomTitle').textContent = state.customLabel;
+        document.getElementById('lobbyCustomVal').textContent = 'Bs. ' + fmt(custom, 2);
+
+        const setBadge = (id, meta) => {
+          const el = document.getElementById(id);
+          if (!el) return;
+          el.textContent = meta.text;
+          el.className = `trend-badge ${meta.cls}`;
+        };
+
+        setBadge('lobbyUsdTrend', computeTrendMeta(state.weekly.usd, usd));
+        setBadge('lobbyEurTrend', computeTrendMeta(state.weekly.eur, eur));
+        setBadge('lobbyUsdtTrend', computeTrendMeta(state.weekly.usdt, usdt));
+
+      };
+
+      const renderHistoryView = () => {
+        const bcv = state.rates.usd || 1;
+        const eur = state.rates.eur || 1;
+        const usdt = getActiveP2pRate() || 1;
+
+        const buildFluctRow = (title, color, pts, current) => {
+          const arr = (pts && pts.length) ? pts : [current];
+          const minV = Math.min(...arr);
+          const maxV = Math.max(...arr);
+          const firstV = arr[0] || current;
+          const pct = firstV > 0 ? ((current - firstV) / firstV) * 100 : 0;
+          const sign = pct > 0 ? '+' : '';
+          return `<div style="background:var(--surface-container);border-radius:13px;padding:10px 12px;display:flex;flex-direction:column;gap:4px;">
+            <div style="display:flex;align-items:center;justify-content:space-between;">
+              <strong style="font-size:12.5px;color:${color};">${title}</strong>
+              <span style="font-size:11.5px;font-weight:800;color:var(--on-surface);">Bs. ${fmt(current, 2)} <span style="color:var(--outline);font-weight:600;">(${sign}${fmt(pct, 1)}%)</span></span>
+            </div>
+            <div style="display:flex;justify-content:space-between;font-size:10.5px;color:var(--outline);">
+              <span>Mín: Bs. ${fmt(minV, 2)}</span>
+              <span>Máx: Bs. ${fmt(maxV, 2)}</span>
+              <span>${arr.length} lect.</span>
+            </div>
+          </div>`;
+        };
+
+        document.getElementById('fluctuationList').innerHTML =
+          buildFluctRow('Dólar BCV ($)', 'var(--primary)', state.history.usd, bcv) +
+          buildFluctRow('Euro BCV (€)', '#5eead4', state.history.eur, eur) +
+          buildFluctRow('Binance P2P (USDT)', 'var(--binance)', state.history.usdt, usdt);
+
+        const fourBox = document.getElementById('bcvFourDaysList');
+        if (fourBox) {
+          if (!state.bcvFourDays.length) {
+            fourBox.innerHTML = `<div style="font-size:12px;color:var(--outline);text-align:center;padding:8px 0;">Sincroniza para registrar las tasas BCV de hoy.</div>`;
+          } else {
+            fourBox.innerHTML = state.bcvFourDays.map((d, i) =>
+              `<div style="background:var(--surface-container);border-radius:13px;padding:10px 12px;display:flex;align-items:center;justify-content:space-between;gap:8px;">
+                <div style="display:flex;flex-direction:column;gap:2px;">
+                  <strong style="font-size:12px;color:var(--on-surface);">${d.dayLabel} ${i === 0 ? '<span style="color:var(--primary);font-size:10.5px;">· Más reciente</span>' : ''}</strong>
+                  <span style="font-size:11.5px;color:var(--on-surface-variant);">$ ${fmt(d.usd, 2)} · € ${fmt(d.eur, 2)}</span>
+                </div>
+                <div style="display:flex;gap:5px;">
+                  <button type="button" class="dark-pill-btn" data-use-bcv="usd" data-didx="${i}">Usar $</button>
+                  <button type="button" class="dark-pill-btn" data-use-bcv="eur" data-didx="${i}">Usar €</button>
+                </div>
+              </div>`
+            ).join('');
+
+            fourBox.querySelectorAll('[data-use-bcv]').forEach(btn => {
+              btn.addEventListener('click', () => {
+                haptic(12);
+                const rec = state.bcvFourDays[parseInt(btn.dataset.didx, 10)];
+                if (!rec) return;
+                const targetCoin = btn.dataset.useBcv;
+                state.rates[targetCoin] = rec[targetCoin];
+                state.historicalOverride[targetCoin] = rec.dayLabel;
+                persist();
+                switchView(targetCoin);
+                showToast(`Tasa ${targetCoin.toUpperCase()} (${rec.dayKey}) cargada`);
+              });
+            });
+          }
+        }
+      };
+
+      const renderAll = () => {
+        const { usdtAvg, usdtBid, usdtAsk } = state.rates;
+        renderLobby();
+        renderMulti();
+        renderHistoryView();
+        renderSingleCoinChart();
+
+        const coin = getCurrentCoinMeta();
+        const calcViewEl = document.getElementById('pulsarCalcView');
+        if (calcViewEl) {
+          calcViewEl.classList.remove('coin-id-usd', 'coin-id-eur', 'coin-id-usdt', 'coin-id-custom');
+          if (['usd', 'eur', 'usdt', 'custom'].includes(state.activeView)) {
+            calcViewEl.classList.add(`coin-id-${state.activeView}`);
+            calcViewEl.setAttribute('data-coin', state.activeView);
+          } else {
+            calcViewEl.removeAttribute('data-coin');
+          }
+        }
+        const badgeEl = document.getElementById('calcHeaderBadge');
+        const coinColorMap = { usd: '#60a5fa', eur: '#fb7185', usdt: '#fbbf24', custom: '#9ca3af' };
+        if (badgeEl) badgeEl.style.color = coinColorMap[state.activeView] || 'var(--on-surface-variant)';
+        const histBanner = document.getElementById('histRateActiveBanner');
+        const activeHistLabel = (state.activeView === 'usd' || state.activeView === 'eur')
+          ? state.historicalOverride[state.activeView]
+          : null;
+        if (histBanner) {
+          if (activeHistLabel) {
+            histBanner.style.display = 'flex';
+            document.getElementById('histRateActiveText').textContent = `🗓️ Tasa histórica (${activeHistLabel})`;
+          } else {
+            histBanner.style.display = 'none';
+          }
+        }
+        document.getElementById('calcHeaderBadge').textContent = coin.badge;
+        document.getElementById('calcRateTitle').textContent = coin.bannerTitle;
+        document.getElementById('calcRateBannerVal').textContent = `1 ${coin.code} = Bs. ${fmt(coin.rate, coin.dec)}`;
+
+        const bannerEl = document.getElementById('activeRateBanner');
+        bannerEl.classList.toggle('binance-banner', coin.accent === 'binance');
+        bannerEl.classList.toggle('custom-banner', coin.accent === 'custom');
+
+        document.getElementById('btnEditCustomRate').style.display = coin.accent === 'custom' ? 'inline-flex' : 'none';
+
+        const footEl = document.getElementById('calcFootnote');
+        if (state.activeView === 'usd' || state.activeView === 'eur') {
+          footEl.textContent = 'Tasa oficial BCV · No se actualiza fines de semana ni feriados bancarios.';
+        } else if (state.activeView === 'usdt') {
+          footEl.textContent = '⚠️ Tasa referencial sujeta a cambios constantes por la volatilidad del mercado P2P.';
+        } else {
+          footEl.textContent = 'Tasa personalizada definida manualmente.';
+        }
+
+        const p2pSel = document.getElementById('binanceSubSelector');
+        p2pSel.style.display = coin.accent === 'binance' ? 'grid' : 'none';
+        document.getElementById('p2pAvgLabel').textContent = fmt(usdtAvg, 2);
+        document.getElementById('p2pBidLabel').textContent = fmt(usdtBid, 2);
+        document.getElementById('p2pAskLabel').textContent = fmt(usdtAsk, 2);
+
+        const resCard = document.getElementById('calcResultCard');
+        resCard.classList.toggle('binance-accent', coin.accent === 'binance');
+        resCard.classList.toggle('custom-accent', coin.accent === 'custom');
+
+        const isBsTop = state.direction === 'BS_TO_DIV';
+        const disp = document.getElementById('amountDisplay');
+        disp.textContent = fmt(state.amount, state.amount % 1 === 0 ? 0 : 2);
+        disp.style.fontSize = disp.textContent.length > 10 ? '24px' : '36px';
+
+        const mult = 1 + state.taxRate;
+        if (isBsTop) {
+          document.getElementById('topBarLabel').textContent = 'Bolívares (VES)';
+          document.getElementById('amountPrefix').textContent = 'Bs.';
+          document.getElementById('bottomBarLabel').textContent = coin.name;
+          const conv = coin.rate > 0 ? (state.amount / coin.rate) * mult : 0;
+          document.getElementById('calcBottomResult').textContent =
+            coin.code === 'USDT' ? `${fmt(conv, 2)} USDT` : `${coin.symbol} ${fmt(conv, 2)}`;
+        } else {
+          document.getElementById('topBarLabel').textContent = coin.name;
+          document.getElementById('amountPrefix').textContent = coin.symbol;
+          document.getElementById('bottomBarLabel').textContent = 'Bolívares (VES)';
+          const convBs = (state.amount * coin.rate) * mult;
+          document.getElementById('calcBottomResult').textContent = `Bs. ${fmt(convBs, 2)}`;
+        }
+
+        document.querySelectorAll('.tax-pill').forEach(pill => {
+          pill.classList.toggle('active', parseFloat(pill.dataset.tax) === state.taxRate);
+        });
+
+        const taxNote = state.taxRate === 0.16 ? '+16% IVA aplicado' : (state.taxRate === 0.03 ? '+3% IGTF aplicado' : 'Sin recargos');
+        document.getElementById('calcSubMetaLeft').textContent = taxNote;
+        document.getElementById('calcSubMetaRight').textContent = coin.refText;
+      };
+
+      const switchView = (viewName) => {
+        haptic(10);
+        state.activeView = viewName;
+        const isLobby = viewName === 'lobby';
+        const isMulti = viewName === 'multi';
+        const isHistory = viewName === 'history';
+        const isSettings = viewName === 'settings';
+        const isCalc = !isLobby && !isMulti && !isHistory && !isSettings;
+
+        document.getElementById('lobbyTopMain').style.display = !isCalc ? 'flex' : 'none';
+        document.getElementById('lobbyStatusBar').style.display = (isLobby || isMulti || isHistory) ? 'flex' : 'none';
+        document.getElementById('calcTopBar').style.display = isCalc ? 'flex' : 'none';
+
+        document.getElementById('lobbyView').style.display = isLobby ? 'flex' : 'none';
+        document.getElementById('multiView').style.display = isMulti ? 'flex' : 'none';
+        document.getElementById('historyView').style.display = isHistory ? 'flex' : 'none';
+        document.getElementById('settingsView').style.display = isSettings ? 'flex' : 'none';
+        if (isSettings) backToSettingsMenu();
+        document.getElementById('pulsarCalcView').style.display = isCalc ? 'flex' : 'none';
+
+        document.getElementById('dockLobbyBtn').classList.toggle('active', isLobby);
+        document.getElementById('dockMultiBtn').classList.toggle('active', isMulti);
+        document.getElementById('dockHistoryBtn').classList.toggle('active', isHistory);
+        document.getElementById('dockSettingsBtn').classList.toggle('active', isSettings);
+
+        window.scrollTo({ top: 0, behavior: 'instant' });
+        renderAll();
+      };
+
+      document.querySelectorAll('#bottomDock .dock-item').forEach(btn => {
+        btn.addEventListener('click', () => switchView(btn.dataset.dockView));
+      });
+
+      document.querySelectorAll('.lobby-grid-card[data-view]').forEach(el => {
+        el.addEventListener('click', () => switchView(el.dataset.view));
+      });
+
+      document.getElementById('btnBackToLobby').addEventListener('click', () => switchView('lobby'));
+
+      document.getElementById('btnToggleDir').addEventListener('click', () => {
+        haptic(12);
+        state.direction = state.direction === 'BS_TO_DIV' ? 'DIV_TO_BS' : 'BS_TO_DIV';
+        renderChips();
+        renderAll();
+      });
+
+      document.querySelectorAll('.tax-pill').forEach(pill => {
+        pill.addEventListener('click', () => {
+          haptic(10);
+          const val = parseFloat(pill.dataset.tax);
+          state.taxRate = state.taxRate === val ? 0 : val;
+          renderAll();
+        });
+      });
+
+      document.getElementById('btnCopyBottom').addEventListener('click', () => {
+        const outStr = document.getElementById('calcBottomResult').textContent.trim();
+        copyText(outStr);
+      });
+
+      document.getElementById('btnShareWhatsapp').addEventListener('click', () => {
+        const coin = getCurrentCoinMeta();
+        const topLabel = document.getElementById('topBarLabel').textContent;
+        const topVal = `${document.getElementById('amountPrefix').textContent} ${document.getElementById('amountDisplay').textContent}`;
+        const botLabel = document.getElementById('bottomBarLabel').textContent;
+        const botVal = document.getElementById('calcBottomResult').textContent;
+        const headerTitle = state.activeView === 'custom' ? state.customLabel : coin.code;
+        const taxExtra = state.taxRate === 0.16 ? ' (incluye 16% IVA)' : (state.taxRate === 0.03 ? ' (incluye 3% IGTF)' : '');
+
+        const msg = [
+          `*Deam Pulsar · Cálculo ${headerTitle}*`,
+          `• ${topLabel}: ${topVal}`,
+          `• ${botLabel}: ${botVal}${taxExtra}`,
+          `• Tasa aplicada: Bs. ${fmt(coin.rate, coin.dec)}`
+        ].join('\n');
+
+        copyText(msg);
+        window.open('https://wa.me/?text=' + encodeURIComponent(msg), '_blank');
+      });
+
+      document.querySelectorAll('[data-p2p]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          haptic(10);
+          state.p2pMode = btn.dataset.p2p;
+          document.querySelectorAll('[data-p2p]').forEach(b => b.classList.toggle('active', b === btn));
+          persist();
+          renderAll();
+        });
+      });
+
+      const touchBox = document.getElementById('amountTouchBox');
+      let startX = 0, startAmount = 0, scrubbed = false;
+      touchBox.addEventListener('touchstart', (e) => {
+        startX = e.touches[0].clientX;
+        startAmount = state.amount;
+        scrubbed = false;
+      }, { passive: true });
+
+      touchBox.addEventListener('touchmove', (e) => {
+        const dx = e.touches[0].clientX - startX;
+        if (Math.abs(dx) > 10) {
+          scrubbed = true;
+          const unit = state.direction === 'BS_TO_DIV' ? 50 : 1;
+          state.amount = Math.max(0, startAmount + Math.round(dx / 12) * unit);
+          renderAll();
+        }
+      }, { passive: true });
+
+      const backdrop = document.getElementById('backdrop');
+      const floatingPad = document.getElementById('floatingPad');
+      const padPreview = document.getElementById('padPreview');
+      const padTargetLabel = document.getElementById('padTargetLabel');
+      let bufferStr = '0';
+      let padTarget = 'amount';
+
+      const openPad = (target = 'amount') => {
+        haptic(10);
+        padTarget = target;
+        if (target === 'customRate') {
+          padTargetLabel.textContent = `Definir ${state.customLabel} (Bs.)`;
+          bufferStr = String(state.rates.custom || 0).replace('.', ',');
+        } else if (target === 'multiAmount') {
+          padTargetLabel.textContent = `Monto Multimoneda (${state.multi.baseMode === 'BS' ? 'Bs.' : '$'})`;
+          bufferStr = String(state.multi.amount || 0).replace('.', ',');
+        } else {
+          padTargetLabel.textContent = 'Escribir monto exacto';
+          bufferStr = String(state.amount || 0).replace('.', ',');
+        }
+        padPreview.textContent = bufferStr;
+        backdrop.classList.add('open');
+        floatingPad.classList.add('open');
+        floatingPad.setAttribute('aria-hidden', 'false');
+      };
+
+      const closeAllOverlays = () => {
+        backdrop.classList.remove('open');
+        floatingPad.classList.remove('open');
+        floatingPad.setAttribute('aria-hidden', 'true');
+        const supEl = document.getElementById('supportModal');
+        supEl.classList.remove('open');
+        supEl.setAttribute('aria-hidden', 'true');
+        const legalEl = document.getElementById('legalModal');
+        if (legalEl) {
+          legalEl.classList.remove('open');
+          legalEl.setAttribute('aria-hidden', 'true');
+        }
+      };
+
+      document.getElementById('btnOpenLegalModal').addEventListener('click', () => {
+        haptic(10);
+        closeAllOverlays();
+        backdrop.classList.add('open');
+        const legalEl = document.getElementById('legalModal');
+        legalEl.classList.add('open');
+        legalEl.setAttribute('aria-hidden', 'false');
+      });
+
+      document.getElementById('btnRestoreLiveRate').addEventListener('click', () => {
+        haptic(12);
+        if (state.activeView === 'usd' || state.activeView === 'eur') {
+          state.historicalOverride[state.activeView] = null;
+          state.rates[state.activeView] = state.liveRates[state.activeView] || state.rates[state.activeView];
+          persist();
+          renderAll();
+          showToast('Tasa actual restaurada');
+        }
+      });
+
+      touchBox.addEventListener('click', () => {
+        if (!scrubbed) openPad('amount');
+      });
+
+      document.getElementById('btnEditCustomRate').addEventListener('click', () => openPad('customRate'));
+
+      const applyBufferToState = () => {
+        const parsed = parseFloat(bufferStr.replace(',', '.')) || 0;
+        padPreview.textContent = bufferStr;
+        if (padTarget === 'customRate') {
+          state.rates.custom = parsed;
+          persist();
+        } else if (padTarget === 'multiAmount') {
+          state.multi.amount = parsed;
+        } else {
+          state.amount = parsed;
+        }
+        renderAll();
+      };
+
+      document.querySelectorAll('#floatingPad .f-key[data-k]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          haptic(8);
+          const k = btn.dataset.k;
+          if (k === 'BACK') bufferStr = bufferStr.length > 1 ? bufferStr.slice(0, -1) : '0';
+          else if (k === ',') { if (!bufferStr.includes(',')) bufferStr += ','; }
+          else bufferStr = bufferStr === '0' ? k : (bufferStr.length < 12 ? bufferStr + k : bufferStr);
+          applyBufferToState();
+        });
+      });
+
+      document.getElementById('btnPadClear').addEventListener('click', () => {
+        haptic(10);
+        bufferStr = '0';
+        applyBufferToState();
+      });
+
+      document.getElementById('btnPadDone').addEventListener('click', () => {
+        haptic(12);
+        if (padTarget === 'customRate' && state.rates.custom <= 0) {
+          state.rates.custom = 1;
+          persist();
+          renderAll();
+        }
+        closeAllOverlays();
+      });
+
+      backdrop.addEventListener('click', closeAllOverlays);
+      document.querySelectorAll('[data-close-modals]').forEach(b => b.addEventListener('click', closeAllOverlays));
+
+      document.getElementById('btnOpenSupport').addEventListener('click', () => {
+        haptic(10);
+        closeAllOverlays();
+        backdrop.classList.add('open');
+        const supEl = document.getElementById('supportModal');
+        supEl.classList.add('open');
+        supEl.setAttribute('aria-hidden', 'false');
+      });
+
+      document.querySelectorAll('[data-copy-val]').forEach(btn => {
+        btn.addEventListener('click', () => copyText(btn.dataset.copyVal));
+      });
+
+      document.querySelectorAll('.faq-q').forEach(q => {
+        q.setAttribute('aria-expanded', q.parentElement.classList.contains('open') ? 'true' : 'false');
+        q.addEventListener('click', () => {
+          const isOpen = q.parentElement.classList.toggle('open');
+          q.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+        });
+      });
+
+      const fetchBinanceDirect = async () => {
+        const querySide = async (tradeType) => {
+          const res = await fetch('https://p2p.binance.com/bapi/c2c/v2/friendly/c2c/adv/search', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              asset: 'USDT', fiat: 'VES', tradeType, page: 1, rows: 5, publisherType: 'merchant'
+            })
+          });
+          if (!res.ok) throw new Error('Binance HTTP ' + res.status);
+          const json = await res.json();
+          const items = json?.data || [];
+          if (!items.length) throw new Error('Sin anuncios P2P');
+          const sum = items.reduce((acc, it) => acc + parseFloat(it.adv.price), 0);
+          return +(sum / items.length).toFixed(2);
+        };
+        const [ask, bid] = await Promise.all([querySide('BUY'), querySide('SELL')]);
+        return { bid, ask, avg: +((bid + ask) / 2).toFixed(2) };
+      };
+
+      const syncRates = async (silent = false) => {
+        const dot = document.getElementById('statusDot');
+        const syncText = document.getElementById('syncText');
+        const icon = document.getElementById('syncIcon');
+        dot.className = 'status-dot syncing';
+        syncText.textContent = 'Sincronizando...';
+        icon.classList.add('spin');
+
+        try {
+          const hasGas = state.gasUrl && state.gasUrl.startsWith('http');
+          const gasEndpoint = hasGas
+            ? state.gasUrl + (state.gasUrl.includes('?') ? '&' : '?') + 't=' + Date.now()
+            : null;
+
+          const [usdRes, eurRes, binanceRes] = await Promise.allSettled([
+            fetch('https://ve.dolarapi.com/v1/dolares/oficial').then(r => r.json()),
+            fetch('https://ve.dolarapi.com/v1/euros/oficial').then(r => r.json()),
+            gasEndpoint ? fetch(gasEndpoint).then(r => r.json()) : fetchBinanceDirect()
+          ]);
+
+          let bcvOk = false, binanceOk = false;
+          if (usdRes.status === 'fulfilled' && usdRes.value?.promedio) {
+            const parsedUsd = parseFloat(usdRes.value.promedio);
+            if (isFinite(parsedUsd) && parsedUsd > 0) {
+              state.liveRates.usd = parsedUsd;
+              if (!state.historicalOverride.usd) state.rates.usd = parsedUsd;
+              bcvOk = true;
+            }
+          }
+          if (eurRes.status === 'fulfilled' && eurRes.value?.promedio) {
+            const parsedEur = parseFloat(eurRes.value.promedio);
+            if (isFinite(parsedEur) && parsedEur > 0) {
+              state.liveRates.eur = parsedEur;
+              if (!state.historicalOverride.eur) state.rates.eur = parsedEur;
+              bcvOk = true;
+            }
+          }
+          if (binanceRes.status === 'fulfilled' && binanceRes.value) {
+            const bData = binanceRes.value;
+            if (gasEndpoint && bData.usdt) {
+              state.rates.usdtAvg = parseFloat(bData.usdt);
+              state.rates.usdtBid = parseFloat(bData.usdt_bid || state.rates.usdtAvg);
+              state.rates.usdtAsk = parseFloat(bData.usdt_ask || state.rates.usdtAvg);
+              binanceOk = true;
+            } else if (!gasEndpoint && bData.avg) {
+              state.rates.usdtBid = bData.bid;
+              state.rates.usdtAsk = bData.ask;
+              state.rates.usdtAvg = bData.avg;
+              binanceOk = true;
+            }
+          }
+
+          if (!binanceOk) {
+            try {
+              const direct = await fetchBinanceDirect();
+              state.rates.usdtBid = direct.bid;
+              state.rates.usdtAsk = direct.ask;
+              state.rates.usdtAvg = direct.avg;
+              binanceOk = true;
+            } catch (_) {
+              const parRes = await fetch('https://ve.dolarapi.com/v1/dolares/paralelo').then(r => r.json());
+              if (parRes?.promedio) {
+                const val = parseFloat(parRes.promedio);
+                state.rates.usdtAvg = val; state.rates.usdtBid = val; state.rates.usdtAsk = val;
+                binanceOk = true;
+              }
+            }
+          }
+
+          if (!bcvOk && !binanceOk) throw new Error('Sin respuesta');
+          if (bcvOk && binanceOk) state.rates.source = 'Actualizado';
+          else if (bcvOk) state.rates.source = 'BCV OK · P2P caché';
+          else state.rates.source = 'P2P OK · BCV caché';
+
+          recordRatePoint('usd', state.liveRates.usd);
+          recordRatePoint('eur', state.liveRates.eur);
+          const nowDay = new Date();
+          const dayKey = nowDay.toLocaleDateString('es-VE', { day: '2-digit', month: '2-digit' });
+          const dayLabel = nowDay.toLocaleDateString('es-VE', { weekday: 'short', day: '2-digit', month: '2-digit' });
+          const usdRound = +state.liveRates.usd.toFixed(4);
+          const eurRound = +state.liveRates.eur.toFixed(4);
+       const existingIdx = state.bcvFourDays.findIndex(item => item.dayKey === dayKey);
+       if (existingIdx >= 0) {
+         state.bcvFourDays[existingIdx].usd = usdRound;
+         state.bcvFourDays[existingIdx].eur = eurRound;
+       } else {
+         state.bcvFourDays.unshift({ dayKey, dayLabel, usd: usdRound, eur: eurRound });
+         if (state.bcvFourDays.length > 4) state.bcvFourDays.pop();
+       }
+          recordRatePoint('usdt', getActiveP2pRate());
+          recordWeeklyPoint(state.rates.usd, state.rates.eur, getActiveP2pRate());
+
+          const now = new Date();
+          const ddmm = now.toLocaleDateString('es-VE', { day: '2-digit', month: '2-digit', year: 'numeric' });
+          const hhmm = now.toLocaleTimeString('es-VE', { hour: '2-digit', minute: '2-digit' });
+          const stamp = `${ddmm} · ${hhmm}`;
+          state.rates.updatedAt = stamp;
+          dot.className = 'status-dot';
+          syncText.textContent = `${state.rates.source} · ${stamp}`;
+          persist();
+          renderAll();
+          if (!silent) showToast('Tasas actualizadas');
+        } catch (_) {
+          dot.className = 'status-dot offline';
+          syncText.textContent = state.rates.updatedAt ? `Offline · ${state.rates.updatedAt}` : 'Modo sin conexión';
+          if (!silent) showToast('Sin conexión · Usando tasas guardadas');
+        } finally {
+          icon.classList.remove('spin');
+        }
+      };
+
+      document.getElementById('btnSync').addEventListener('click', () => {
+        haptic(12);
+        syncRates(false);
+      });
+
+      setInterval(() => {
+        const isOverlayOpen = backdrop.classList.contains('open');
+        if (document.visibilityState === 'visible' && !isOverlayOpen) syncRates(true);
+      }, 30000);
+
+      document.addEventListener('visibilitychange', () => {
+        if (document.visibilityState === 'visible') syncRates(true);
+      });
+
+      const applyAccentTheme = (accent) => {
+        state.accentColor = accent || 'royal';
+        if (state.accentColor === 'royal') document.documentElement.removeAttribute('data-accent');
+        else document.documentElement.setAttribute('data-accent', state.accentColor);
+        document.querySelectorAll('#themeOptionsList .theme-option').forEach(btn => {
+          const isMatch = btn.dataset.accentVal === state.accentColor;
+          btn.classList.toggle('active', isMatch);
+          const check = btn.querySelector('.theme-check');
+          if (check) check.style.display = isMatch ? 'inline' : 'none';
+        });
+        renderLobby();
+      };
+
+      document.querySelectorAll('#themeOptionsList .theme-option').forEach(btn => {
+        btn.addEventListener('click', () => {
+          haptic(12);
+          applyAccentTheme(btn.dataset.accentVal);
+          persist();
+          showToast('Color actualizado');
+        });
+      });
+
+      const openSettingsSubmenu = (subName) => {
+        haptic(10);
+        document.getElementById('settingsMainMenu').style.display = 'none';
+        document.querySelectorAll('#settingsView .settings-subview').forEach(sv => {
+          sv.style.display = 'none';
+        });
+        const target = document.getElementById(`subview-${subName}`);
+        if (target) target.style.display = 'flex';
+        window.scrollTo({ top: 0, behavior: 'instant' });
+      };
+
+      const backToSettingsMenu = () => {
+        haptic(10);
+        document.querySelectorAll('#settingsView .settings-subview').forEach(sv => {
+          sv.style.display = 'none';
+        });
+        document.getElementById('settingsMainMenu').style.display = 'flex';
+        window.scrollTo({ top: 0, behavior: 'instant' });
+      };
+
+      document.querySelectorAll('#settingsMainMenu .settings-menu-row[data-subview]').forEach(row => {
+        row.addEventListener('click', () => openSettingsSubmenu(row.dataset.subview));
+      });
+
+      document.querySelectorAll('[data-back-settings="true"]').forEach(btn => {
+        btn.addEventListener('click', backToSettingsMenu);
+      });
+
+      const applyThemeAndPrivacy = () => {
+        document.documentElement.setAttribute('data-theme', state.themeMode === 'light' ? 'light' : 'dark');
+        const lightBtn = document.getElementById('btnToggleLightMode');
+        const themeLbl = document.getElementById('themeModeLabel');
+        if (lightBtn) lightBtn.classList.toggle('on', state.themeMode === 'light');
+        if (themeLbl) themeLbl.textContent = state.themeMode === 'light' ? 'Modo Claro activo' : 'Modo Oscuro AMOLED';
+
+        document.body.classList.toggle('privacy-masked', Boolean(state.privacy.hideCalculations));
+        const hideBtn = document.getElementById('btnToggleHideCalcs');
+        if (hideBtn) hideBtn.classList.toggle('on', Boolean(state.privacy.hideCalculations));
+
+        document.querySelectorAll('#cacheRetentionGroup .retention-pill').forEach(p => {
+          p.classList.toggle('active', p.dataset.retention === state.privacy.historyRetention);
+        });
+
+        const retLabels = { '1d': '1 día', '5d': '5 días', '1m': '1 mes' };
+        const privDesc = document.getElementById('subdescPrivacy');
+        if (privDesc) {
+          privDesc.textContent = `${state.privacy.hideCalculations ? 'Cálculos ocultos' : 'Cálculos visibles'} · Caché ${retLabels[state.privacy.historyRetention] || '5 días'}`;
+        }
+        const persDesc = document.getElementById('subdescPersonalization');
+        if (persDesc) {
+          persDesc.textContent = `${state.themeMode === 'light' ? 'Claro' : 'Oscuro'} · Acento ${state.accentColor}`;
+        }
+      };
+
+      document.getElementById('btnToggleLightMode').addEventListener('click', () => {
+        haptic(12);
+        state.themeMode = state.themeMode === 'light' ? 'dark' : 'light';
+        applyThemeAndPrivacy();
+        persist();
+      });
+
+      document.getElementById('btnToggleHideCalcs').addEventListener('click', () => {
+        haptic(12);
+        state.privacy.hideCalculations = !state.privacy.hideCalculations;
+        applyThemeAndPrivacy();
+        persist();
+      });
+
+      document.querySelectorAll('#cacheRetentionGroup .retention-pill').forEach(pill => {
+        pill.addEventListener('click', () => {
+          haptic(10);
+          state.privacy.historyRetention = pill.dataset.retention;
+          applyThemeAndPrivacy();
+          persist();
+          showToast('Caché de historial actualizada');
+        });
+      });
+
+      document.getElementById('btnMultiBaseToggle').addEventListener('click', () => {
+        haptic(10);
+        state.multi.baseMode = state.multi.baseMode === 'BS' ? 'USD' : 'BS';
+        renderMultiChips();
+        renderMulti();
+      });
+
+      document.getElementById('multiAmountBox').addEventListener('click', () => openPad('multiAmount'));
+
+      const buildMultiSummaryText = () => {
+        const baseStr = state.multi.baseMode === 'BS'
+          ? `Bs. ${fmt(state.multi.amount, 2)}`
+          : `$ ${fmt(state.multi.amount, 2)}`;
+        return [
+          `*Deam Pulsar · Calculo Rapido (${baseStr})*`,
+          `• $ BCV: ${document.getElementById('multiUsdOut').textContent}`,
+          `• € BCV: ${document.getElementById('multiEurOut').textContent}`,
+          `• USDT P2P: ${document.getElementById('multiUsdtOut').textContent}`,
+          `• Promedio (3 tasas): ${document.getElementById('multiAvgVal').textContent}`
+        ].join('\n');
+      };
+
+      document.getElementById('btnCopyMultiAll').addEventListener('click', () => {
+        copyText(buildMultiSummaryText());
+      });
+
+      document.getElementById('btnMultiShareWa').addEventListener('click', () => {
+        const msg = buildMultiSummaryText();
+        copyText(msg);
+        window.open('https://wa.me/?text=' + encodeURIComponent(msg), '_blank');
+      });
+
+// Instalación como Web App (PWA)
+      let deferredPrompt = null;
+      const installBtn = document.getElementById('btnInstallApp');
+      const installDesc = document.getElementById('installAppDesc');
+
+      const isStandalone = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
+      if (isStandalone && installDesc) {
+        installDesc.textContent = 'Ya está instalada en tu dispositivo';
+      }
+
+      window.addEventListener('beforeinstallprompt', (e) => {
+        e.preventDefault();
+        deferredPrompt = e;
+        if (installDesc) installDesc.textContent = 'Toca para instalar en 1 clic';
+      });
+
+      window.addEventListener('appinstalled', () => {
+        deferredPrompt = null;
+        if (installDesc) installDesc.textContent = 'Instalada correctamente';
+        showToast('¡Deam Pulsar instalada!');
+      });
+
+      if (installBtn) {
+        installBtn.addEventListener('click', async () => {
+          haptic(12);
+          if (isStandalone) {
+            showToast('Ya la estás usando como app');
+            return;
+          }
+          if (deferredPrompt) {
+            deferredPrompt.prompt();
+            const { outcome } = await deferredPrompt.userChoice;
+            if (outcome === 'accepted') {
+              deferredPrompt = null;
+            }
+          } else {
+            showToast('En el menú del navegador toca "Agregar a pantalla principal"');
+          }
+        });
+      }
+
+      // Init
+      recordWeeklyPoint(state.rates.usd, state.rates.eur, getActiveP2pRate());
+      if (state.rates.updatedAt) {
+        document.getElementById('syncText').textContent = `Actualizado · ${state.rates.updatedAt}`;
+      }
+      applyAccentTheme(state.accentColor);
+      applyThemeAndPrivacy();
+      renderChips();
+      renderMultiChips();
+      switchView('lobby');
+      syncRates(true);
+
+      if ('serviceWorker' in navigator) {
+        window.addEventListener('load', () => {
+          navigator.serviceWorker.register('./sw.js').catch(() => {});
+        });
+      }
+    })();
+  </script>
+</body>
+</html>
