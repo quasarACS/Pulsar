@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="es" data-theme="dark">
 <head>
@@ -8,8 +9,8 @@
   <meta name="apple-mobile-web-app-title" content="Deam Pulsar" />
   <meta name="theme-color" content="#000000" />
   <link rel="manifest" href="./manifest.json" />
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 128 128'%3E%3Crect width='128' height='128' rx='28' fill='%23004397'/%3E%3Ctext x='64' y='76' font-family='sans-serif' font-size='36' font-weight='800' fill='%23dbe6ff' text-anchor='middle'%3EDEAM%3C/text%3E%3C/svg%3E" />
-  <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'%3E%3Crect width='180' height='180' fill='%23004397'/%3E%3Ctext x='90' y='106' font-family='sans-serif' font-size='50' font-weight='800' fill='%23dbe6ff' text-anchor='middle'%3EDEAM%3C/text%3E%3C/svg%3E" />
+  <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png" />
+  <link rel="apple-touch-icon" sizes="192x192" href="./icon-192.png" />
   <title>Deam Pulsar — Tasas BCV, Binance</title>
   <style>
     :root {
@@ -290,6 +291,75 @@
       to { opacity: 1; transform: translateY(0); }
     }
 
+  /* BARRA DE BÚSQUEDA INTELIGENTE */
+    .smart-search-wrap {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--surface);
+      border: 1px solid color-mix(in srgb, var(--outline-variant) 65%, transparent);
+      border-radius: 16px;
+      padding: 0 12px;
+      height: 42px;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.04);
+      transition: border-color 0.15s ease;
+    }
+
+    .smart-search-wrap:focus-within {
+      border-color: var(--primary);
+    }
+
+    .smart-search-input {
+      flex: 1;
+      border: none;
+      background: transparent;
+      color: var(--on-surface);
+      font-size: 13px;
+      font-weight: 600;
+      outline: none;
+      min-width: 0;
+    }
+
+    .smart-search-input::placeholder {
+      color: var(--outline);
+      font-weight: 500;
+    }
+
+    .smart-search-clear {
+      border: none;
+      background: var(--surface-container-high);
+      color: var(--on-surface-variant);
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      font-size: 11px;
+      font-weight: 800;
+      cursor: pointer;
+      display: none;
+      place-items: center;
+    }
+
+    .smart-search-results {
+      display: none;
+      flex-direction: column;
+      gap: 7px;
+      background: var(--surface);
+      border: 1px solid color-mix(in srgb, var(--primary) 28%, transparent);
+      border-radius: 18px;
+      padding: 10px 12px;
+    }
+
+    .smart-quick-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 12.5px;
+      padding: 6px 8px;
+      border-radius: 11px;
+      background: var(--surface-container);
+      cursor: pointer;
+    }
+
     /* LOBBY 2x2 + MULTIMONEDA + GRÁFICA SEMANAL */
     .lobby-view {
       display: flex;
@@ -299,27 +369,27 @@
     }
 
     .lobby-grid-2x2 {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 9px;
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
     }
 
     .lobby-grid-card {
       background: linear-gradient(180deg, rgba(255, 255, 255, 0.025) 0%, rgba(255, 255, 255, 0) 100%), var(--surface);
       border: 1px solid rgba(255, 255, 255, 0.075);
       border-radius: 22px;
-      padding: 16px 15px;
+      padding: 18px 18px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      gap: 12px;
-      min-height: 132px;
+      gap: 10px;
+      min-height: 116px;
       cursor: pointer;
       box-shadow: 0 6px 20px rgba(0, 0, 0, 0.78), inset 0 1px 0 rgba(255, 255, 255, 0.06);
       transition: transform 0.14s cubic-bezier(0.2, 0, 0, 1), border-color 0.18s ease, background-color 0.18s ease;
     }
 
-    .lobby-grid-card:active { transform: scale(0.97); }
+    .lobby-grid-card:active { transform: scale(0.98); }
     .lobby-grid-card.binance-card { border-color: color-mix(in srgb, var(--binance) 40%, transparent); }
     .lobby-grid-card.custom-card { border-color: color-mix(in srgb, var(--custom) 45%, transparent); }
 
@@ -327,27 +397,28 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 6px;
+      gap: 8px;
     }
 
     .lobby-coin-title {
-      font-size: 12px;
-      font-weight: 700;
+      font-size: 13.5px;
+      font-weight: 800;
       color: var(--on-surface-variant);
     }
 
     .lobby-coin-rate {
-      font-size: 19px;
+      font-size: 24px;
       font-weight: 800;
       color: var(--on-surface);
-      letter-spacing: -0.4px;
+      letter-spacing: -0.5px;
     }
 
     .lobby-card-foot {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 6px;
+      gap: 8px;
+      padding-top: 2px;
     }
 
     .lobby-enter-tag {
@@ -1441,7 +1512,7 @@
           <div class="brand-icon" aria-hidden="true">DEAM</div>
           <div>
             <div class="brand-title">Pulsar</div>
-            <div class="brand-tagline">Menudeo al instante</div>
+            <div class="brand-tagline">Cuentas claras al día</div>
           </div>
         </div>
 
@@ -1465,6 +1536,18 @@
         </div>
         <button type="button" class="status-sources" id="btnOpenLegalModal" style="background:none;border:none;cursor:pointer;padding:0;text-decoration:underline;text-underline-offset:2px;">© Erick - 2027</button>
       </div>
+      <div class="smart-search-wrap">
+          <span style="font-size:14px;opacity:0.75;" aria-hidden="true">🔍</span>
+          <input
+            type="text"
+            class="smart-search-input"
+            id="smartSearchInput"
+            placeholder="Buscar tasa o escribir monto en bolivares"
+            autocomplete="off"
+          />
+          <button type="button" class="smart-search-clear" id="smartSearchClear" aria-label="Limpiar búsqueda">✕</button>
+        </div>
+        <div class="smart-search-results" id="smartSearchResults"></div>
 
       <div class="top-calc-bar" id="calcTopBar" style="display:none;">
         <button type="button" class="back-lobby-btn" id="btnBackToLobby">
@@ -1488,7 +1571,7 @@
             </div>
             <span class="lobby-coin-rate" id="lobbyUsdVal">Bs. 0,00</span>
             <div class="lobby-card-foot">
-              <span style="font-size:10px;color:var(--outline);line-height:1.25;">Oficial · Lun–Vie</span>
+              <span style="font-size:10px;color:var(--outline);line-height:1.25;">Oficial · No actualiza fines de semana</span>
               <span class="lobby-enter-tag">Calcular</span>
             </div>
           </div>
@@ -1500,7 +1583,7 @@
             </div>
             <span class="lobby-coin-rate" id="lobbyEurVal">Bs. 0,00</span>
             <div class="lobby-card-foot">
-              <span style="font-size:10px;color:var(--outline);line-height:1.25;">Oficial · Lun–Vie</span>
+              <span style="font-size:10px;color:var(--outline);line-height:1.25;">Oficial · No actualiza fines de semana</span>
               <span class="lobby-enter-tag">Calcular</span>
             </div>
           </div>
@@ -3219,6 +3302,84 @@
           } else {
             showToast('En el menú del navegador toca "Agregar a pantalla principal"');
           }
+        });
+      }
+
+    // Barra de búsqueda inteligente / cálculo rápido en Inicio
+      const searchInput = document.getElementById('smartSearchInput');
+      const searchClear = document.getElementById('smartSearchClear');
+      const searchResults = document.getElementById('smartSearchResults');
+
+      const updateSmartSearch = () => {
+        if (!searchInput || !searchResults) return;
+        const raw = searchInput.value.trim();
+        searchClear.style.display = raw ? 'grid' : 'none';
+
+        const cards = document.querySelectorAll('#lobbyView .lobby-grid-card[data-view]');
+        if (!raw) {
+          searchResults.style.display = 'none';
+          searchResults.innerHTML = '';
+          cards.forEach(c => c.style.display = 'flex');
+          return;
+        }
+
+        // Si el usuario escribió un número -> mostrar conversión rápida en 3 tasas
+        const num = parseFloat(raw.replace(',', '.'));
+        if (!isNaN(num) && num > 0 && /^[\d.,]+$/.test(raw)) {
+          cards.forEach(c => c.style.display = 'flex');
+          const usd = state.rates.usd || 1;
+          const eur = state.rates.eur || 1;
+          const usdt = getActiveP2pRate() || 1;
+          searchResults.innerHTML = `
+            <div style="font-size:10.5px;color:var(--outline);font-weight:700;">Bs. ${fmt(num, 2)} equivale a:</div>
+            <div class="smart-quick-row" data-jump="usd"><span>$ BCV</span><strong style="color:#60a5fa;">$ ${fmt(num / usd, 2)}</strong></div>
+            <div class="smart-quick-row" data-jump="eur"><span>€ BCV</span><strong style="color:#fb7185;">€ ${fmt(num / eur, 2)}</strong></div>
+            <div class="smart-quick-row" data-jump="usdt"><span>USDT P2P</span><strong style="color:#fbbf24;">${fmt(num / usdt, 2)} USDT</strong></div>
+          `;
+          searchResults.style.display = 'flex';
+          searchResults.querySelectorAll('[data-jump]').forEach(row => {
+            row.addEventListener('click', () => {
+              state.amount = num;
+              state.direction = 'BS_TO_DIV';
+              switchView(row.dataset.jump);
+            });
+          });
+          return;
+        }
+
+        // Si escribió texto -> filtrar tarjetas de monedas y atajos
+        const q = raw.toLowerCase();
+        const shortcuts = [
+          { keys: ['historial', '4 dias', 'ayer', 'fluctuacion'], label: '🕒 Ir a Historial', view: 'history' },
+          { keys: ['cruce', 'rapido', 'multi'], label: '⚡ Ir a Cruce rápido', view: 'multi' },
+          { keys: ['ajuste', 'config', 'color', 'privacidad', 'ayuda', 'telegram', 'tema'], label: '⚙️ Ir a Ajustes', view: 'settings' }
+        ];
+        const hits = shortcuts.filter(s => s.keys.some(k => k.includes(q) || q.includes(k)));
+        if (hits.length) {
+          searchResults.innerHTML = hits.map(h =>
+            `<div class="smart-quick-row" data-jump="${h.view}"><span>${h.label}</span><span style="color:var(--primary);font-size:11px;font-weight:700;">Abrir ›</span></div>`
+          ).join('');
+          searchResults.style.display = 'flex';
+          searchResults.querySelectorAll('[data-jump]').forEach(row => {
+            row.addEventListener('click', () => switchView(row.dataset.jump));
+          });
+        } else {
+          searchResults.style.display = 'none';
+          searchResults.innerHTML = '';
+        }
+
+        cards.forEach(card => {
+          const text = card.textContent.toLowerCase();
+          card.style.display = text.includes(q) ? 'flex' : 'none';
+        });
+      };
+
+      if (searchInput) searchInput.addEventListener('input', updateSmartSearch);
+      if (searchClear) {
+        searchClear.addEventListener('click', () => {
+          searchInput.value = '';
+          updateSmartSearch();
+          searchInput.focus();
         });
       }
 
