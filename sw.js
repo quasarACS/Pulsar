@@ -1,8 +1,10 @@
-const CACHE_NAME = 'deam-pulsar-v1';
+const CACHE_NAME = 'deam-pulsar-v2';
 const ASSETS = [
   './',
   './index.html',
-  './manifest.json'
+  './manifest.json',
+  './icon-192.png',
+  './icon-512.png'
 ];
 
 self.addEventListener('install', (event) => {
@@ -27,8 +29,13 @@ self.addEventListener('activate', (event) => {
 
 self.addEventListener('fetch', (event) => {
   const url = event.request.url;
+
   // No cachear peticiones de tasas en vivo (APIs externas)
-  if (url.includes('dolarapi.com') || url.includes('script.google.com') || url.includes('binance.com')) {
+  if (
+    url.includes('dolarapi.com') ||
+    url.includes('script.google.com') ||
+    url.includes('binance.com')
+  ) {
     return;
   }
 
